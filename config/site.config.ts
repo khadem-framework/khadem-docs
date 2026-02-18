@@ -26,6 +26,7 @@ export const siteConfig = {
         title: 'Getting Started',
         items: [
           { title: 'Installation', path: '/docs/installation' },
+          { title: 'Migration Guide', path: '/docs/migration-guide' },
           { title: 'Creating a Project', path: '/docs/creating-project' },
           { title: 'Folder Structure', path: '/docs/folder-structure' },
           { title: 'Configuration', path: '/docs/configuration' }
