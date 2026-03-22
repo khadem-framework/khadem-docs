@@ -1,22 +1,38 @@
 <template>
-  <section class="mb-12">
-    <div class="border-l-4 border-blue-500 pl-6">
-      <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">{{ title }}</h2>
-      <div v-if="$slots.description" class="mb-6">
-        <slot name="description"></slot>
-      </div>
-      <div class="space-y-6">
-        <slot></slot>
-      </div>
+  <div class="mb-12">
+    <div class="flex items-center mb-6">
+      <h2 :id="slug" class="text-2xl font-bold text-gray-900 dark:text-gray-100 scroll-mt-24 group flex items-center">
+        {{ title }}
+        <a :href="`#${slug}`" class="ml-2 opacity-0 group-hover:opacity-100 text-primary-500 transition-opacity"
+          aria-label="Permalink">#</a>
+      </h2>
     </div>
-  </section>
+
+    <div v-if="$slots.description" class="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+      <slot name="description"></slot>
+    </div>
+
+    <div class="prose prose-blue max-w-none dark:prose-invert">
+      <slot></slot>
+    </div>
+  </div>
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   title: {
     type: String,
     required: true
+  },
+  id: {
+    type: String,
+    default: ''
   }
+})
+
+const slug = computed(() => {
+  return props.id || props.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
 })
 </script>

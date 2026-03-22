@@ -1,4 +1,7 @@
 /** @type {import('tailwindcss').Config} */
+const forms = require('@tailwindcss/forms')
+const typography = require('@tailwindcss/typography')
+
 module.exports = {
   content: [
     "./components/**/*.{js,vue,ts}",
@@ -87,7 +90,7 @@ module.exports = {
     },
   },
   plugins: [
-    require('@tailwindcss/typography'),
-    require('@tailwindcss/forms')
+    typography,
+    forms
   ],
 }

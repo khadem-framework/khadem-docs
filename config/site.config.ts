@@ -25,49 +25,91 @@ export const siteConfig = {
       {
         title: 'Getting Started',
         items: [
-          { title: 'Installation', path: '/docs/installation' },
-          { title: 'Migration Guide', path: '/docs/migration-guide' },
-          { title: 'Creating a Project', path: '/docs/creating-project' },
-          { title: 'Folder Structure', path: '/docs/folder-structure' },
-          { title: 'Configuration', path: '/docs/configuration' }
+          { title: 'Installation', path: '/docs/getting-started/installation' },
+          { title: 'Migration Guide', path: '/docs/getting-started/migration-guide' },
+          { title: 'Creating a Project', path: '/docs/getting-started/creating-project' },
+          { title: 'Folder Structure', path: '/docs/getting-started/folder-structure' },
+          { title: 'Configuration', path: '/docs/getting-started/configuration' }
+        ]
+      },
+      {
+        title: 'Framework',
+        items: [
+          { title: 'Architecture', path: '/docs/framework/architecture' },
+          { title: 'Application Lifecycle', path: '/docs/framework/lifecycle' },
+          { title: 'Contracts & Facades', path: '/docs/framework/contracts-facades' },
+          { title: 'Modules', path: '/docs/framework/modules' }
         ]
       },
       {
         title: 'Core Concepts',
         items: [
-          { title: 'Container', path: '/docs/container' },
-          { title: 'Routing', path: '/docs/routing' },
-          { title: 'Response System', path: '/docs/response' },
-          { title: 'Middleware', path: '/docs/middleware' },
-          { title: 'Models & ORM', path: '/docs/models' },
-          { title: 'Database & Queries', path: '/docs/queries' },
-          { title: 'Relationships', path: '/docs/relationships' },
-          { title: 'Migrations', path: '/docs/migrations' },
-          { title: 'Validation', path: '/docs/validation' },
-          { title: 'Authentication', path: '/docs/auth' },
-          { title: 'Authorization', path: '/docs/authorization' }
+          { title: 'Container', path: '/docs/core-concepts/container' },
+          { title: 'Routing', path: '/docs/core-concepts/routing' },
+          { title: 'Response System', path: '/docs/core-concepts/response' },
+          { title: 'Middleware', path: '/docs/core-concepts/middleware' },
+          { title: 'Validation', path: '/docs/core-concepts/validation' },
+          { title: 'Service Providers', path: '/docs/core-concepts/service-providers' }
+        ]
+      },
+      {
+        title: 'Database & ORM',
+        items: [
+          { title: 'Database Setup', path: '/docs/database-models/database' },
+          { title: 'Query Builder', path: '/docs/database-models/queries' },
+          { title: 'Models', path: '/docs/database-models/models' },
+          { title: 'Relationships', path: '/docs/database-models/relationships' },
+          { title: 'Migrations', path: '/docs/database-models/migrations' },
+          { title: 'ORM Advanced Features', path: '/docs/database-models/orm' }
+        ]
+      },
+      {
+        title: 'Authentication & Security',
+        items: [
+          { title: 'Authentication', path: '/docs/auth-security/auth' },
+          { title: 'Guards', path: '/docs/auth-security/guards' },
+          { title: 'Auth Middleware', path: '/docs/auth-security/middleware' },
+          { title: 'Token Management', path: '/docs/auth-security/tokens' },
+          { title: 'Security', path: '/docs/auth-security/security' }
         ]
       },
       {
         title: 'Advanced Features',
         items: [
-          { title: 'Events & Listeners', path: '/docs/events' },
-          { title: 'Queue System', path: '/docs/queue' },
-          { title: 'Caching', path: '/docs/cache' },
-          { title: 'Storage', path: '/docs/storage' },
-          { title: 'Logging', path: '/docs/logging' },
-          { title: 'Security', path: '/docs/security' },
-          { title: 'WebSockets', path: '/docs/websockets' },
-          { title: 'CLI Commands', path: '/docs/cli' },
-          { title: 'Task Scheduling', path: '/docs/scheduler' }
+          { title: 'Events & Listeners', path: '/docs/advanced-features/events' },
+          { title: 'Queue System', path: '/docs/advanced-features/queue' },
+          { title: 'Caching', path: '/docs/advanced-features/cache' },
+          { title: 'Storage', path: '/docs/advanced-features/storage' },
+          { title: 'WebSockets', path: '/docs/advanced-features/websockets' },
+          { title: 'Localization', path: '/docs/advanced-features/localization' },
+          { title: 'Exceptions', path: '/docs/advanced-features/exceptions' },
+          { title: 'Task Scheduling', path: '/docs/advanced-features/scheduler' }
+        ]
+      },
+      {
+        title: 'Testing',
+        items: [
+          { title: 'Getting Started', path: '/docs/testing/getting-started' },
+          { title: 'HTTP Tests', path: '/docs/testing/http-tests' },
+          { title: 'Database Tests', path: '/docs/testing/database-tests' }
+        ]
+      },
+      {
+        title: 'Mail',
+        items: [
+          { title: 'Overview', path: '/docs/mail' },
+          { title: 'Configuration', path: '/docs/mail/configuration' },
+          { title: 'Sending Mail', path: '/docs/mail/sending' },
+          { title: 'Drivers', path: '/docs/mail/drivers' },
+          { title: 'Troubleshooting', path: '/docs/mail/troubleshooting' }
         ]
       },
       {
         title: 'Deployment',
         items: [
-          { title: 'Docker', path: '/docs/docker' },
-          { title: 'Production', path: '/docs/production' },
-          { title: 'Monitoring', path: '/docs/monitoring' }
+          { title: 'Docker', path: '/docs/deployment/docker' },
+          { title: 'Production', path: '/docs/deployment/production' },
+          { title: 'Monitoring', path: '/docs/deployment/monitoring' }
         ]
       }
     ]

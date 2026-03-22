@@ -1,65 +1,54 @@
 <template>
-
-  <div class="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  <div
+    class="min-h-screen bg-gray-50/50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
     <AppHeader />
 
-    <div class="max-w-full mx-auto px-3 sm:px-4 lg:px-6">
-      <!-- Mobile Toggle Button -->
-      <div class="xl:hidden py-3">
-        <button @click="toggleMobileMenu"
-          class="inline-flex items-center px-3 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg dark:bg-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200">
-          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          {{ mobileMenuOpen ? 'Hide Menu' : 'Show Menu' }}
-        </button>
-      </div>
+    <div class="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:gap-8 relative">
 
-      <div class="flex flex-col xl:flex-row gap-6 relative">
         <!-- Mobile Menu Overlay -->
-        <div v-if="mobileMenuOpen" @click="closeMobileMenu" class="fixed inset-0 bg-black bg-opacity-50 z-40 xl:hidden">
-        </div>
+        <Transition enter-active-class="transition-opacity ease-linear duration-300" enter-from-class="opacity-0"
+          enter-to-class="opacity-100" leave-active-class="transition-opacity ease-linear duration-300"
+          leave-from-class="opacity-100" leave-to-class="opacity-0">
+          <div v-if="mobileMenuOpen" @click="closeMobileMenu"
+            class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-40 lg:hidden"></div>
+        </Transition>
 
-        <!-- Sidebar (Mobile & Desktop) -->
+        <!-- Sidebar Navigation -->
         <aside :class="[
-          'w-full xl:w-80 xl:min-w-[320px] xl:max-w-[400px] flex-shrink-0',
-          'xl:block xl:relative', // Always visible and positioned normally on desktop
-          // Mobile positioning and visibility
-          {
-            'fixed top-0 left-0 h-full z-50 transform transition-transform duration-300': true,
-            'translate-x-0': mobileMenuOpen,
-            '-translate-x-full': !mobileMenuOpen
-          },
-          'xl:transform-none xl:translate-x-0' // Reset transforms on desktop
+          'fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-[calc(100vh-4rem)] lg:block lg:w-72 lg:border-r-0 lg:bg-transparent lg:sticky lg:top-16',
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         ]">
           <div
-            class="h-full xl:sticky xl:top-20 xl:max-h-[calc(100vh-6rem)] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 dark:scrollbar-thumb-gray-600">
-            <!-- Mobile header -->
-            <div class="xl:hidden flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Navigation</h2>
+            class="h-full overflow-y-auto px-4 py-6 scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-700">
+            <!-- Mobile Header close button -->
+            <div class="lg:hidden flex justify-end mb-4">
               <button @click="closeMobileMenu"
-                class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                <span class="sr-only">Close menu</span>
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>
             </div>
 
-            <nav class="space-y-1 bg-white dark:bg-gray-900 xl:bg-transparent p-3 xl:p-0 h-full xl:h-auto">
-              <div v-for="section in navigation" :key="section.title" class="mb-5">
-                <h3 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-2 px-2">
+            <nav class="space-y-8">
+              <div v-for="(section, index) in navigation" :key="index">
+                <h3 class="font-semibold text-xs tracking-wider text-gray-500 dark:text-gray-400 uppercase mb-3 px-2">
                   {{ section.title }}
                 </h3>
-                <ul class="space-y-0.5 px-4">
+                <ul class="space-y-0.5">
                   <li v-for="item in section.items" :key="item.path">
-                    <NuxtLink :to="localePath(item.path)"
-                      class="block px-2 py-1.5 text-sm text-gray-700 hover:text-blue-600 hover:bg-blue-50 dark:text-gray-300 dark:hover:text-blue-400 dark:hover:bg-blue-900/20 rounded-md transition-all duration-200 font-medium"
-                      :class="{
-                        'text-blue-600 bg-blue-50 border-r-2 border-blue-500 dark:text-blue-400 dark:bg-blue-900/30 dark:border-blue-400': $route.path === item.path,
-                        'hover:translate-x-1': $route.path !== item.path
-                      }" @click="closeMobileMenu">
+                    <NuxtLink :to="localePath(item.path)" @click="closeMobileMenu"
+                      class="group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors duration-150 relative"
+                      :class="[
+                        isActive(item.path)
+                          ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400'
+                          : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200'
+                      ]">
                       {{ item.title }}
+                      <span v-if="isActive(item.path)"
+                        class="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-md bg-primary-500 dark:bg-primary-400 lg:hidden"></span>
                     </NuxtLink>
                   </li>
                 </ul>
@@ -68,378 +57,226 @@
           </div>
         </aside>
 
-        <!-- Main Content + TOC -->
-        <div class="flex-1 xl:flex xl:gap-6">
-          <!-- Main -->
-          <main class="flex-1 min-w-0 py-6">
-            <DocsWarningBanner />
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0 py-8 lg:py-10">
+          <!-- Breadcrumbs -->
+          <div class="mb-6 hidden sm:block">
+            <DocsBreadcrumbs />
+          </div>
 
-            <article class="prose prose-gray dark:prose-invert max-w-none
-              prose-headings:scroll-mt-20
-              prose-h1:text-3xl prose-h1:font-bold prose-h1:mb-4
-              prose-h2:text-2xl prose-h2:font-semibold prose-h2:mt-8 prose-h2:mb-4 prose-h2:border-b prose-h2:border-gray-200 prose-h2:pb-2 dark:prose-h2:border-gray-700
-              prose-h3:text-xl prose-h3:font-medium prose-h3:mt-6 prose-h3:mb-3
-              prose-p:leading-7 prose-p:mb-4
-              prose-code:text-sm prose-code:px-1.5 prose-code:py-0.5 prose-code:bg-gray-100 prose-code:rounded prose-code:font-mono dark:prose-code:bg-gray-800
-              prose-pre:bg-gray-900 prose-pre:text-gray-100 prose-pre:rounded-lg prose-pre:p-4
-              prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-blue-400
-              prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-blue-50 prose-blockquote:p-4 prose-blockquote:rounded-r dark:prose-blockquote:bg-blue-900/20 dark:prose-blockquote:border-blue-400
-              prose-ul:my-4 prose-li:my-1
-              prose-table:text-sm
-              prose-img:rounded-lg prose-img:shadow-md
-            ">
-              <slot />
-            </article>
+          <!-- Mobile Menu Toggle -->
+          <div class="lg:hidden mb-6 flex items-center justify-between">
+            <DocsBreadcrumbs class="mb-0" />
+            <button @click="toggleMobileMenu"
+              class="ml-4 p-2 text-gray-500 hover:bg-gray-100 rounded-md dark:text-gray-400 dark:hover:bg-gray-800">
+              <span class="sr-only">Open menu</span>
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
 
-            <!-- Table of Contents on Mobile -->
-            <div class="xl:hidden mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3">
-                {{ $t('docs.onThisPage') || 'On this page' }}
-              </h3>
-              <nav class="space-y-1">
-                <a v-for="heading in tableOfContents" :key="heading.id" :href="`#${heading.id}`"
-                  @click="handleTocClick($event, heading.id)"
-                  class="block px-2 py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors rounded"
-                  :class="{ 'pl-4 rtl:pl-0 rtl:pr-4': heading.level === 3 }">
-                  {{ heading.text }}
-                </a>
-              </nav>
-            </div>
-          </main>
+          <article class="prose prose-slate max-w-none dark:prose-invert 
+              prose-headings:scroll-mt-24 
+              prose-a:text-primary-600 hover:prose-a:text-primary-500
+              prose-pre:bg-gray-900 prose-pre:text-gray-50
+              prose-img:rounded-xl prose-img:shadow-lg dark:prose-img:shadow-none dark:prose-img:border dark:prose-img:border-gray-700
+          ">
+            <slot />
+          </article>
 
-          <!-- Table of Contents Desktop -->
-          <aside class="hidden xl:block w-64 flex-shrink-0 py-6">
-            <div class="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
-              <h3 class="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-3">
-                {{ $t('docs.onThisPage') || 'On this page' }}
-              </h3>
-              <nav class="space-y-1 border-l-2 border-gray-200 dark:border-gray-700 pl-3">
-                <a v-for="heading in tableOfContents" :key="heading.id" :href="`#${heading.id}`"
-                  @click="handleTocClick($event, heading.id)"
-                  class="block py-1 text-sm text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-colors leading-5"
-                  :class="{
-                    'pl-3 rtl:pl-0 rtl:pr-3 text-gray-500 dark:text-gray-500': heading.level === 3,
-                    'font-medium': heading.level === 2
-                  }">
-                  {{ heading.text }}
-                </a>
-              </nav>
-            </div>
-          </aside>
-        </div>
+          <!-- Page Navigation (Next/Prev) -->
+          <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <NuxtLink v-if="prevPage" :to="localePath(prevPage.path)"
+              class="group block p-4 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:shadow-sm">
+              <span
+                class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400">Previous</span>
+              <div
+                class="flex items-center text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400">
+                <svg class="w-5 h-5 mr-2 transform group-hover:-translate-x-1 transition-transform" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+                {{ prevPage.title }}
+              </div>
+            </NuxtLink>
+            <div v-else></div>
+
+            <NuxtLink v-if="nextPage" :to="localePath(nextPage.path)"
+              class="group block p-4 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:shadow-sm text-right">
+              <span
+                class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400">Next</span>
+              <div
+                class="flex items-center justify-end text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400">
+                {{ nextPage.title }}
+                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+            </NuxtLink>
+          </div>
+        </main>
+
+        <!-- Right Sidebar (Table of Contents) -->
+        <aside class="hidden xl:block w-64 flex-shrink-0">
+          <div class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pl-4">
+            <h5 class="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider mb-4">On this page</h5>
+            <nav class="space-y-1 border-l border-gray-200 dark:border-gray-800">
+              <a v-for="link in tocLinks" :key="link.id" :href="`#${link.id}`"
+                class="block text-sm py-1.5 pl-4 -ml-px border-l-2 transition-colors duration-200" :class="[
+                  activeTocId === link.id
+                    ? 'border-primary-500 text-primary-600 dark:text-primary-400 font-medium'
+                    : 'border-transparent text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-gray-700'
+                ]" @click.prevent="scrollToHeading(link.id)">
+                {{ link.text }}
+              </a>
+            </nav>
+          </div>
+        </aside>
+
       </div>
     </div>
 
     <AppFooter />
   </div>
 </template>
+
 <script setup>
-import DocsWarningBanner from '~/components/common/DocsWarningBanner.vue'
+import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
+import { docsNavigation } from '~/config/docs-navigation'
+import AppHeader from '~/components/AppHeader.vue'
+import AppFooter from '~/components/AppFooter.vue'
+import DocsBreadcrumbs from '~/components/DocsBreadcrumbs.vue'
 
-const localePath = useLocalePath()
-const { t } = useI18n()
 const route = useRoute()
-const $route = route
+const localePath = useLocalePath()
 const mobileMenuOpen = ref(false)
+const tocLinks = ref([])
+const activeTocId = ref('')
 
-const toggleMobileMenu = () => {
-  mobileMenuOpen.value = !mobileMenuOpen.value
+// Navigation
+const navigation = docsNavigation
+
+const toggleMobileMenu = () => mobileMenuOpen.value = !mobileMenuOpen.value
+const closeMobileMenu = () => mobileMenuOpen.value = false
+
+const normalizePath = (value) => {
+  if (!value) return '/'
+  const noHashOrQuery = value.split('#')[0].split('?')[0]
+  if (noHashOrQuery.length > 1 && noHashOrQuery.endsWith('/')) {
+    return noHashOrQuery.slice(0, -1)
+  }
+  return noHashOrQuery
 }
 
-// Close mobile menu when clicking outside
-const closeMobileMenu = () => {
-  mobileMenuOpen.value = false
+const isActive = (path) => {
+  const current = normalizePath(route.path)
+  const localized = normalizePath(localePath(path))
+  return current === localized
 }
 
-// Handle smooth scrolling for TOC links
-const handleTocClick = (event, id) => {
-  event.preventDefault()
-  const element = document.getElementById(id)
-  if (element) {
-    element.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    })
-    // Update URL without triggering navigation
-    window.history.pushState(null, '', `#${id}`)
-  }
-}
+// Flatten navigation for easy next/prev lookup
+const flatNavigation = computed(() => {
+  return navigation.reduce((acc, section) => {
+    return [...acc, ...section.items]
+  }, [])
+})
 
-// Navigation Sections
-const navigation = [
-  {
-    title: 'Getting Started',
-    items: [
-      { title: 'Introduction', path: '/docs' },
-      { title: 'Installation', path: '/docs/getting-started/installation' },
-      { title: 'Creating a Project', path: '/docs/getting-started/creating-project' },
-      { title: 'Folder Structure', path: '/docs/getting-started/folder-structure' },
-    ]
-  },
-  {
-    title: 'Core Concepts',
-    items: [
-      { title: 'Routing', path: '/docs/core-concepts/routing' },
-      { title: 'Requests', path: '/docs/core-concepts/request' },
-      { title: 'Response System', path: '/docs/core-concepts/response' },
-      { title: 'Middleware', path: '/docs/core-concepts/middleware' },
-      { title: 'Validation', path: '/docs/core-concepts/validation' },
-      { title: 'Service Container', path: '/docs/core-concepts/container' },
-      { title: 'Service Providers', path: '/docs/core-concepts/service-providers' },
-    ]
-  },
-  {
-    title: 'Database & ORM',
-    items: [
-      { title: 'Getting Started', path: '/docs/database-models/database' },
-      { title: 'Query Builder', path: '/docs/database-models/queries' },
-      { title: 'Models', path: '/docs/database-models/models' },
-      { title: 'Relationships', path: '/docs/database-models/relationships' },
-      { title: 'Eager Loading', path: '/docs/database-models/eager-loading' },
-      { title: 'Migrations', path: '/docs/database-models/migrations' },
-      { title: 'ORM Features', path: '/docs/database-models/orm' },
-    ]
-  },
-  {
-    title: 'Authentication & Security',
-    items: [
-      { title: 'Overview', path: '/docs/auth-security/auth' },
-      { title: 'Guards', path: '/docs/auth-security/guards' },
-      { title: 'Middleware', path: '/docs/auth-security/middleware' },
-      { title: 'Token Management', path: '/docs/auth-security/tokens' },
-      { title: 'Authorization', path: '/docs/auth-security/authorization' },
-      { title: 'Security Best Practices', path: '/docs/auth-security/security' }
-    ]
-  },
-  {
-    title: 'Mail & Notifications',
-    items: [
-      { title: 'Mail Overview', path: '/docs/mail' },
-      { title: 'Configuration', path: '/docs/mail/configuration' },
-      { title: 'Sending Emails', path: '/docs/mail/sending' },
-      { title: 'Mail Drivers', path: '/docs/mail/drivers' },
-      { title: 'Troubleshooting', path: '/docs/mail/troubleshooting' },
-    ]
-  },
-  {
-    title: 'Advanced Features',
-    items: [
-      { title: 'Caching', path: '/docs/advanced-features/cache' },
-      { title: 'Configuration', path: '/docs/advanced-features/configuration' },
-      { title: 'Events & Listeners', path: '/docs/advanced-features/events' },
-      { title: 'Queue System', path: '/docs/advanced-features/queue' },
-      { title: 'Task Scheduling', path: '/docs/advanced-features/scheduler' },
-      { title: 'Localization', path: '/docs/advanced-features/localization' },
-      { title: 'WebSocket System', path: '/docs/advanced-features/websockets' },
-      { title: 'Exception Handling', path: '/docs/advanced-features/exceptions' },
-    ]
-  },
-  {
-    title: 'Development Tools',
-    items: [
-      { title: 'CLI Commands', path: '/docs/dev-tools/cli' },
-      { title: 'Logging', path: '/docs/dev-tools/logging' }
-    ]
-  },
-  {
-    title: 'Deployment',
-    items: [ 
-      { title: 'Docker Deployment', path: '/docs/deployment/docker' },
-    ]
-  }
-]
-
-// Extract table of contents (h2, h3)
-const tableOfContents = ref([])
-
-onMounted(() => {
-  // Handle escape key to close mobile menu
-  const handleEscape = (event) => {
-    if (event.key === 'Escape' && mobileMenuOpen.value) {
-      closeMobileMenu()
-    }
-  }
-
-  document.addEventListener('keydown', handleEscape)
-
-  const extractHeadings = () => {
-    // Wait for content to be fully rendered
-    nextTick(() => {
-      const headings = document.querySelectorAll('article h2, article h3')
-      tableOfContents.value = Array.from(headings).map(h => {
-        // Ensure heading has an ID
-        if (!h.id && h.textContent) {
-          h.id = h.textContent.toLowerCase()
-            .replace(/[^\w\s-]/g, '') // Remove special characters
-            .replace(/\s+/g, '-') // Replace spaces with hyphens
-            .trim()
-        }
-
-        return {
-          id: h.id,
-          text: h.textContent?.trim() || '',
-          level: Number(h.tagName.substring(1))
-        }
-      }).filter(h => h.text && h.id)
-    })
-  }
-
-  // Extract headings initially
-  extractHeadings()
-
-  // Re-extract when route changes
-  watch(() => $route.path, () => {
-    extractHeadings()
-    closeMobileMenu() // Close mobile menu when navigating
-  })
-
-  // Re-extract when content changes (for dynamic content)
-  const observer = new MutationObserver(() => {
-    setTimeout(extractHeadings, 100) // Small delay to ensure content is rendered
-  })
-
-  const articleElement = document.querySelector('article')
-  if (articleElement) {
-    observer.observe(articleElement, {
-      childList: true,
-      subtree: true
-    })
-  }
-
-  onUnmounted(() => {
-    observer.disconnect()
-    document.removeEventListener('keydown', handleEscape)
+const currentIndex = computed(() => {
+  const current = normalizePath(route.path)
+  return flatNavigation.value.findIndex(item => {
+    return normalizePath(localePath(item.path)) === current
   })
 })
+
+const prevPage = computed(() => {
+  if (currentIndex.value > 0) return flatNavigation.value[currentIndex.value - 1]
+  return null
+})
+
+const nextPage = computed(() => {
+  if (currentIndex.value < flatNavigation.value.length - 1 && currentIndex.value !== -1) return flatNavigation.value[currentIndex.value + 1]
+  return null
+})
+
+// Table of Contents Logic
+const updateToc = () => {
+  // Small delay to ensure DOM is rendered after route change
+  setTimeout(() => {
+    // Select h2 and h3 from the article only to avoid picking up sidebar/footer headers
+    const headings = Array.from(document.querySelectorAll('main article h2, main article h3'))
+
+    // Ensure IDs exist
+    headings.forEach((h, index) => {
+      if (!h.id) {
+        h.id = 'section-' + index
+      }
+    })
+
+    tocLinks.value = headings.map(h => ({
+      id: h.id,
+      text: h.textContent,
+      level: parseInt(h.tagName.charAt(1))
+    }))
+
+    // Setup Intersection Observer for active state
+    if (headings.length > 0) {
+      setupObserver(headings)
+    }
+  }, 300)
+}
+
+const scrollToHeading = (id) => {
+  const el = document.getElementById(id)
+  if (el) {
+    const headerOffset = 100
+    const elementPosition = el.getBoundingClientRect().top
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth"
+    })
+    activeTocId.value = id
+    // Update URL hash without jumping
+    history.pushState(null, null, `#${id}`)
+  }
+}
+
+let observer = null
+const setupObserver = (headings) => {
+  if (observer) observer.disconnect()
+
+  const options = {
+    root: null,
+    rootMargin: '-100px 0px -60% 0px',
+    threshold: 0.1
+  }
+
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        activeTocId.value = entry.target.id
+      }
+    })
+  }, options)
+
+  headings.forEach(h => observer.observe(h))
+}
+
+// Watch for route changes to update TOC
+watch(() => route.path, () => {
+  updateToc()
+  closeMobileMenu()
+})
+
+onMounted(() => {
+  updateToc()
+})
+
+onUnmounted(() => {
+  if (observer) observer.disconnect()
+})
 </script>
-<style scoped>
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar for webkit browsers */
-.scrollbar-thin {
-  scrollbar-width: thin;
-  scrollbar-color: #d1d5db #f9fafb;
-}
-
-.dark .scrollbar-thin {
-  scrollbar-color: #4b5563 #111827;
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  width: 6px;
-}
-
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: #f9fafb;
-  border-radius: 3px;
-}
-
-.dark .scrollbar-thin::-webkit-scrollbar-track {
-  background: #111827;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #d1d5db;
-  border-radius: 3px;
-}
-
-.dark .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: #4b5563;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: #9ca3af;
-}
-
-.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: #6b7280;
-}
-
-/* Smooth transitions */
-aside {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Enhanced link hover effects */
-.nav-link {
-  position: relative;
-  overflow: hidden;
-}
-
-.nav-link::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: transparent;
-  transition: background-color 0.2s ease;
-}
-
-.nav-link:hover::before {
-  background: #3b82f6;
-}
-
-.nav-link.router-link-active::before {
-  background: #3b82f6;
-}
-
-/* Mobile menu animation */
-@media (max-width: 1279px) {
-  aside {
-    width: 320px !important;
-    max-width: 85vw;
-    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  }
-
-  aside.dark {
-    box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
-  }
-}
-
-/* Desktop reset */
-@media (min-width: 1280px) {
-  aside {
-    position: static !important;
-    transform: none !important;
-    width: auto !important;
-    height: auto !important;
-    box-shadow: none !important;
-  }
-}
-
-/* Focus styles for accessibility */
-a:focus-visible {
-  outline: 2px solid #3b82f6;
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-/* Improved prose styling integration */
-:deep(.prose) {
-  color: inherit;
-}
-
-:deep(.prose h1),
-:deep(.prose h2),
-:deep(.prose h3),
-:deep(.prose h4),
-:deep(.prose h5),
-:deep(.prose h6) {
-  color: inherit;
-}
-
-/* Enhanced responsive design */
-@media (min-width: 1280px) {
-  .main-container {
-    display: grid;
-    grid-template-columns: 320px 1fr 256px;
-    gap: 1.5rem;
-    max-width: 1400px;
-  }
-}
-</style>

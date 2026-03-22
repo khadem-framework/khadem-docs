@@ -1,96 +1,129 @@
 <template>
-  <div class="prose dark:prose-invert max-w-4xl mx-auto py-16">
-    <h1>Configuration System</h1>
-    <p>
-      Khadem provides a robust configuration system based on JSON files, environment-specific overrides,
-      dot-notation access, TTL caching, and runtime modification.
-    </p>
+  <div class="space-y-8">
+    <header class="mb-10">
+      <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Configuration</h1>
+      <p class="text-xl text-gray-600 dark:text-gray-300">
+        Khadem provides a flexible configuration system that combines environment variables, Dart configuration files,
+        and runtime JSON overrides.
+      </p>
+    </header>
 
-    <h2>1. Configuration Structure</h2>
-    <p>Config files live in the <code>config/</code> folder:</p>
-    <CodeBlock :code="configStructure" language="bash" />
+    <section>
+      <h2 id="env" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Environment Variables</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Application secrets and environment-dependent values (like database credentials) should be stored in a
+        <code>.env</code> file in the project root.
+      </p>
 
-    <h2>2. Example Config</h2>
-    <p><strong>config/app.json</strong></p>
-    <CodeBlock :code="appJson" language="json" />
+      <CodeBlock :code="envExample" language="bash" />
 
-    <p><strong>config/development/app.json</strong> (override)</p>
-    <CodeBlock :code="devJson" language="json" />
+      <div
+        class="mt-4 p-4 rounded-lg border border-yellow-200 dark:border-yellow-900/50 bg-yellow-50 dark:bg-yellow-900/20 text-sm text-yellow-800 dark:text-yellow-200">
+        <strong>Security Tip:</strong> Never commit your <code>.env</code> file to version control. Use
+        <code>.env.example</code> for public templates.
+      </div>
+    </section>
 
-    <h2>3. Accessing Config</h2>
-    <p>Use dot notation to access values:</p>
-    <CodeBlock :code="accessExample" language="dart" />
+    <section>
+      <h2 id="dart-config" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Dart Configuration</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        The core configuration logic resides in <code>lib/config/</code>. These Dart files define the structure of your
+        settings and map environment variables to application values.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        For example, <code>lib/config/app.dart</code> might look like this:
+      </p>
+      <CodeBlock :code="dartConfigExample" language="dart" />
+    </section>
 
-    <h2>4. Runtime Overrides</h2>
-    <p>You can override config at runtime:</p>
-    <CodeBlock :code="setExample" language="dart" />
+    <section>
+      <h2 id="accessing-config" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Accessing Configuration
+      </h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        You can access configuration values anywhere in your application using the <code>Config</code> facade.
+      </p>
+      <CodeBlock :code="accessExample" language="dart" />
+    </section>
 
-    <h2>5. Reloading Configs</h2>
-    <p>Manually reload all configuration files:</p>
-    <CodeBlock :code="reloadExample" language="dart" />
+    <section>
+      <h2 id="json-overrides" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">JSON Overrides</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        For runtime settings that might change without recompiling (like logging levels), Khadem looks for JSON files in
+        the <code>config/</code> directory.
+      </p>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Structure implies environment:
+      </p>
+      <CodeBlock :code="jsonStructure" language="bash" />
+    </section>
 
-    <h2>6. Registry-Based Config</h2>
-    <p>Load configuration maps directly from code:</p>
-    <CodeBlock :code="registryExample" language="dart" />
 
-    <h2>7. Access Sections</h2>
-    <p>Fetch entire config sections as maps:</p>
-    <CodeBlock :code="sectionExample" language="dart" />
 
-    <h2>8. Summary</h2>
-    <ul>
-      <li><code>get('key')</code>: Retrieve a value</li>
-      <li><code>set('key', value)</code>: Set a value</li>
-      <li><code>has('key')</code>: Check existence</li>
-      <li><code>reload()</code>: Reload all configs</li>
-      <li><code>section('name')</code>: Get section</li>
-      <li><code>all()</code>: Get all config data</li>
-    </ul>
-
-    <p>Note: YAML parsing is not supported (yet).</p>
   </div>
 </template>
 
-<script setup>
-definePageMeta({ layout: 'docs' })
-useHead({ title: 'Configuration' })
+<script setup lang="ts">
+const localePath = useLocalePath()
 
-const configStructure = `config/
-├── app.json
-├── database.json
-└── development/
-    ├── app.json
-    └── database.json`
+const envExample = `APP_NAME=Khadem
+APP_ENV=development
+APP_DEBUG=true
+APP_LOCALE=en
+APP_PORT=9000
+SOCKET_PORT=8080
+# APP_URL=http://localhost:9000
 
-const appJson = `{
-  "name": "Khadem",
-  "env": "production",
-  "port": 8080
+DB_CONNECTION=sqlite
+DB_DATABASE=storage/database/database.sqlite
+
+# For MySQL
+# DB_CONNECTION=mysql
+# DB_HOST=localhost
+# DB_PORT=3306
+# DB_DATABASE=khadem_db
+# DB_USER=khadem_user
+DB_PASSWORD=`
+
+const dartConfigExample = `import 'package:khadem/khadem.dart';
+
+class AppConfig {
+  static final env = Khadem.env;
+
+  static Map<String, Map<String, dynamic>> get configs => {
+    'app': {
+      'url': env.getOrDefault('APP_URL', 'http://localhost:9000'),
+      'env': env.getOrDefault('APP_ENV', 'production'),
+      'locale': env.getOrDefault('APP_LOCALE', 'en'),
+      'name': env.getOrDefault('APP_NAME', 'Khadem App'),
+      'http_port': env.getInt('APP_PORT', defaultValue: 9000),
+      'socket_port': env.getInt('SOCKET_PORT', defaultValue: 8080),
+    },
+  };
 }`
 
-const devJson = `{
-  "env": "development",
-  "port": 3000
+const accessExample = `// explicit typing
+final appName = Config.get<String>('app.name');
+
+// with default value
+final httpPort = Config.get<int>('app.http_port', 9000);
+
+// checking existence
+if (Config.has('mail.default')) {
+  final defaultMailer = Config.get<String>('mail.default');
 }`
 
-const accessExample = `final config = Khadem.config;
+const jsonStructure = `config/
+  development/
+    logging.json   # Loaded when APP_ENV=development
+  production/
+    logging.json   # Loaded when APP_ENV=production`
 
-print(config.get<String>('app.name'));   // "Khadem"
-print(config.get<int>('app.port'));      // 3000
-print(config.get<String>('non.key', 'default'));`
+const pagination = [
+  { label: 'Previous', path: '/docs/getting-started/folder-structure', title: 'Folder Structure' },
+  { label: 'Next', path: '/docs/framework/architecture', title: 'Architecture' }
+]
 
-const setExample = `config.set('app.name', 'CustomApp');
-print(config.get<String>('app.name')); // "CustomApp"`
-
-const reloadExample = `config.reload(); // Reload all configs`
-
-const registryExample = `Khadem.loadConfigs({
-  'database': {
-    'host': 'localhost',
-    'port': 5432
-  }
-});`
-
-const sectionExample = `final db = config.section('database');
-print(db?['host']);`
+definePageMeta({
+  layout: 'docs'
+})
 </script>

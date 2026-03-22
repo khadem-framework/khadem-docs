@@ -1,372 +1,228 @@
-﻿<template>
-  <div>
+<template>
+  <div class="space-y-12">
     <!-- Hero Section -->
-    <div class="mb-10">
-      <h1 class="text-4xl md:text-5xl font-bold mb-4">
-        Welcome to Khadem
-      </h1>
-      <p class="text-xl text-gray-400 leading-relaxed">
-        A powerful, modern <strong class="text-primary-500">Dart backend framework</strong> for building 
-        high-performance, scalable web applications with elegance and full control.
-      </p>
-    </div>
-
-    <!-- Version Badge -->
-    <div class="flex flex-wrap items-center gap-3 mb-10">
-    
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-500 border border-blue-500/20">
-        <i class="fas fa-code mr-2"></i>
-        Dart >=3.0.0
-      </span>
-      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-500/10 text-green-500 border border-green-500/20">
-        <i class="fas fa-balance-scale mr-2"></i>
-        Apache 2.0
-      </span>
-    </div>
-
-    <!-- What is Khadem -->
-    <section class="mb-12">
-      <h2 id="what-is-khadem" class="text-3xl font-bold mb-4">
-        <i class="fas fa-question-circle text-primary-500 mr-2"></i>
-        What is Khadem?
-      </h2>
-      <p class="text-lg text-gray-300 mb-4 leading-relaxed">
-        <strong>Khadem (خادم)</strong> is a comprehensive backend framework designed for developers who demand 
-        <strong>performance</strong>, <strong>elegance</strong>, and <strong>full control</strong>. 
-        Built with Dart, it provides everything you need to create robust web applicationsfrom 
-        dependency injection and modular architecture to authentication, background jobs, and deployment tools.
-      </p>
-      <p class="text-gray-400 mb-6">
-        Whether you are building microservices, monolithic applications, or CLI tools, Khadem gives you 
-        modern backend features powered by Dart's exceptional speed and efficiency.
-      </p>
-
-      <!-- Quick Highlights Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-primary-500/10 to-primary-600/5 rounded-lg border border-primary-500/20">
-          <i class="fas fa-rocket text-primary-500 text-2xl mt-1"></i>
-          <div>
-            <h3 class="font-semibold text-white mb-1">High Performance</h3>
-            <p class="text-sm text-gray-400">Dart JIT & AOT compilation for exceptional speed</p>
-          </div>
+    <header
+      class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-900 to-slate-900 px-8 py-12 shadow-2xl sm:px-12 lg:py-16">
+      <div class="relative z-10 max-w-3xl">
+        <div
+          class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-sm font-medium text-primary-300 ring-1 ring-inset ring-primary-500/20 mb-6">
+          <span class="mr-2">🚀</span> Khadem v2.0.0 is here
         </div>
-        <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-blue-500/10 to-blue-600/5 rounded-lg border border-blue-500/20">
-          <i class="fas fa-cubes text-blue-500 text-2xl mt-1"></i>
-          <div>
-            <h3 class="font-semibold text-white mb-1">Modular Design</h3>
-            <p class="text-sm text-gray-400">Clean architecture with service providers & DI</p>
-          </div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6">
+          The Dart Backend <br class="hidden sm:block" />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-sky-300">Framework</span>
+        </h1>
+        <p class="text-lg text-slate-300 sm:text-xl leading-relaxed max-w-2xl">
+          Build robust, scalable, and high-performance server-side applications with Dart.
+          Khadem brings an elegant structure, powerful ORM, and modern tooling to your backend workflow.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <NuxtLink to="/docs/getting-started/installation"
+            class="inline-flex items-center justify-center rounded-lg bg-primary-600 px-6 py-3 text-base font-semibold !text-white shadow-sm hover:bg-primary-500 hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 transition-all no-underline">
+            Get Started
+            <svg class="ml-2 -mr-1 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </NuxtLink>
+          <a href="https://github.com/khedrmahmoud/khadem" target="_blank"
+            class="inline-flex items-center justify-center rounded-lg bg-white/10 px-6 py-3 text-base font-semibold !text-white hover:!text-white backdrop-blur-sm hover:bg-white/20 transition-all no-underline">
+            <svg class="mr-2.5 h-5 w-5 fill-current" viewBox="0 0 24 24">
+              <path fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                clip-rule="evenodd" />
+            </svg>
+            Star on GitHub
+          </a>
         </div>
-        <div class="flex items-start gap-3 p-4 bg-gradient-to-br from-green-500/10 to-green-600/5 rounded-lg border border-green-500/20">
-          <i class="fas fa-shield-alt text-green-500 text-2xl mt-1"></i>
-          <div>
-            <h3 class="font-semibold text-white mb-1">Production Ready</h3>
-            <p class="text-sm text-gray-400">JWT auth, Docker support, and security built-in</p>
+      </div>
+
+      <!-- Decorative Background Pattern -->
+      <div
+        class="absolute inset-0 bg-grid-slate-800/[0.1] [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))]">
+      </div>
+    </header>
+
+    <!-- Key Features Grid -->
+    <section>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div v-for="feature in features" :key="feature.title"
+          class="group relative rounded-xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900">
+          <div
+            :class="`inline-flex h-10 w-10 items-center justify-center rounded-lg ${feature.bgClass} ${feature.textClass} mb-4`">
+            <component :is="feature.icon" class="h-6 w-6" />
           </div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ feature.title }}</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ feature.description }}</p>
         </div>
       </div>
     </section>
 
     <!-- Quick Start -->
-    <section class="mb-12">
-      <h2 id="quick-start" class="text-3xl font-bold mb-4">
-        <i class="fas fa-play-circle text-primary-500 mr-2"></i>
-        Quick Start
-      </h2>
-      <p class="text-gray-300 mb-6">
-        Get started with Khadem in under 2 minutes. Install the CLI, create a project, and start building.
-      </p>
-      <CodeBlock :code="quickStartCode" language="bash" />
-      
-      <div class="mt-6 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-        <p class="text-sm text-gray-300">
-          <i class="fas fa-info-circle text-blue-400 mr-2"></i>
-          <strong>Pro tip:</strong> Use <code class="px-2 py-1 bg-gray-800 rounded text-xs">khadem serve</code> 
-          for development with hot reload support, leveraging Dart isolate system for true concurrency.
-        </p>
-      </div>
+    <section class="scroll-mt-20" id="quick-start">
+      <h2 class="text-xl font-bold text-white mb-4">Quick Start</h2>
+      <CodeBlock :code="quickStartCode" language="bash" class="!my-0 !shadow-none !bg-transparent !border-0" />
     </section>
 
-    <!-- Key Features -->
-    <section class="mb-12">
-      <h2 id="key-features" class="text-3xl font-bold mb-4">
-        <i class="fas fa-star text-primary-500 mr-2"></i>
-        Key Features
-      </h2>
-      <p class="text-gray-300 mb-6">
-        Khadem comes packed with powerful features to accelerate your development and simplify complex tasks.
-      </p>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <FeatureCard title="Service Container" icon="fas fa-box">
-          Powerful dependency injection system with automatic resolution, singleton support, and flexible binding options.
-        </FeatureCard>
-        
-        <FeatureCard title="Event System" icon="fas fa-bolt">
-          Decouple your application logic with async event-driven architecture and listener-based patterns.
-        </FeatureCard>
-        
-        <FeatureCard title="CLI Tools" icon="fas fa-terminal">
-          Comprehensive command-line tools with automatic discovery, code generation, and project scaffolding.
-        </FeatureCard>
-        
-        <FeatureCard title="Database & ORM" icon="fas fa-database">
-          Full migration system, database seeders, and MySQL support with an extensible driver architecture.
-        </FeatureCard>
-        
-        <FeatureCard title="Queue & Jobs" icon="fas fa-tasks">
-          Background job processing with Redis queue support for asynchronous task handling.
-        </FeatureCard>
-        
-        <FeatureCard title="Authentication" icon="fas fa-lock">
-          JWT-based authentication system with secure token generation, multi-device support, and middleware protection.
-        </FeatureCard>
-        
-        <FeatureCard title="Middleware & Routing" icon="fas fa-route">
-          Clean, modular routing with full middleware support for request/response processing.
-        </FeatureCard>
-        
-        <FeatureCard title="Caching" icon="fas fa-tachometer-alt">
-          Multiple caching drivers including Redis and memory-based caching for optimal performance.
-        </FeatureCard>
-        
-        <FeatureCard title="File Storage" icon="fas fa-folder-open">
-          Flexible file upload and storage management system with support for multiple storage drivers.
-        </FeatureCard>
-        
-        <FeatureCard title="Validation" icon="fas fa-check-circle">
-          Comprehensive validation rules with custom error messages and multi-language support.
-        </FeatureCard>
-        
-        <FeatureCard title="Logging" icon="fas fa-file-alt">
-          Structured logging system with multiple output formats and configurable log levels.
-        </FeatureCard>
-        
-        <FeatureCard title="Internationalization" icon="fas fa-globe">
-          Built-in i18n support with JSON-based translations and dot-notation access.
-        </FeatureCard>
-      </div>
-    </section>
-
-    <!-- Why Choose Khadem -->
-    <section class="mb-12">
-      <h2 id="why-khadem" class="text-3xl font-bold mb-4">
-        <i class="fas fa-heart text-primary-500 mr-2"></i>
-        Why Choose Khadem?
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="space-y-4">
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Performance First</h3>
-              <p class="text-sm text-gray-400">Built with Dart for exceptional speed, leveraging JIT during development and AOT for production deployments.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Developer Experience</h3>
-              <p class="text-sm text-gray-400">Intuitive API design with excellent tooling, auto-discovery, and comprehensive code generation capabilities.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Modern Structure</h3>
-              <p class="text-sm text-gray-400">Follows Dart package conventions with organized lib directory structure and clear separation of concerns.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Full Control</h3>
-              <p class="text-sm text-gray-400">No magic complete transparency and control over your application with explicit configuration.</p>
-            </div>
-          </div>
-        </div>
-        
-        <div class="space-y-4">
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Scalable Architecture</h3>
-              <p class="text-sm text-gray-400">Designed to handle growth from prototype to production scale with Dart isolates for true concurrency.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Security Built-in</h3>
-              <p class="text-sm text-gray-400">Security best practices included from the ground up with JWT authentication and middleware protection.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Docker Ready</h3>
-              <p class="text-sm text-gray-400">Production-ready with Docker support and optimized containers for seamless deployment.</p>
-            </div>
-          </div>
-          
-          <div class="flex items-start gap-3">
-            <i class="fas fa-check-circle text-green-500 text-xl mt-1"></i>
-            <div>
-              <h3 class="font-semibold text-white mb-1">Active Development</h3>
-              <p class="text-sm text-gray-400">Growing ecosystem with continuous improvements, taking advantage of the latest Dart features.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Requirements -->
-    <section class="mb-12">
-      <h2 id="requirements" class="text-3xl font-bold mb-4">
-        <i class="fas fa-clipboard-check text-primary-500 mr-2"></i>
-        Requirements
-      </h2>
-      <div class="bg-gray-800/50 border border-gray-700 rounded-lg p-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Documentation Sections -->
+    <section class="space-y-6">
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Explore the Documentation</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 not-prose">
+        <NuxtLink v-for="section in sectionCards" :key="section.title" :to="localePath(section.first)"
+          class="group flex flex-col justify-between rounded-xl border border-gray-200 bg-gray-50/50 p-6 transition-all hover:bg-white hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/5 dark:border-gray-800 dark:bg-gray-900/50 dark:hover:bg-gray-800">
           <div>
-            <h3 class="font-semibold text-white mb-3">
-              <i class="fas fa-check text-green-500 mr-2"></i>
-              Required
+            <h3
+              class="text-base font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+              {{ section.title }}
             </h3>
-            <ul class="space-y-2 text-gray-300">
-              <li class="flex items-center gap-2">
-                <i class="fas fa-chevron-right text-primary-500 text-xs"></i>
-                <strong>Dart SDK:</strong> 3.0.0
-              </li>
-              <li class="flex items-center gap-2">
-                <i class="fas fa-chevron-right text-primary-500 text-xs"></i>
-                <strong>Platforms:</strong> Windows, macOS, Linux
-              </li>
-            </ul>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ section.description }}</p>
           </div>
-          
-          <div>
-            <h3 class="font-semibold text-white mb-3">
-              <i class="fas fa-plus-circle text-blue-500 mr-2"></i>
-              Optional
-            </h3>
-            <ul class="space-y-2 text-gray-300">
-              <li class="flex items-center gap-2">
-                <i class="fas fa-chevron-right text-primary-500 text-xs"></i>
-                <strong>Database:</strong> MySQL (for database features)
-              </li>
-              <li class="flex items-center gap-2">
-                <i class="fas fa-chevron-right text-primary-500 text-xs"></i>
-                <strong>Cache:</strong> Redis (for caching & queues)
-              </li>
-            </ul>
+          <div
+            class="mt-4 flex items-center text-xs font-medium text-gray-500 group-hover:text-primary-600 dark:text-gray-400 dark:group-hover:text-primary-400">
+            {{ section.count }} pages
+            <svg class="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </div>
-        </div>
+        </NuxtLink>
       </div>
     </section>
-
- 
-    <!-- Community & Support -->
-    <section class="mb-12">
-      <h2 id="community" class="text-3xl font-bold mb-4">
-        <i class="fas fa-users text-primary-500 mr-2"></i>
-        Community & Support
-      </h2>
-      <p class="text-gray-300 mb-6">
-        Join our growing community of Dart backend developers and get the help you need.
-      </p>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a 
-          href="https://github.com/khedrmahmoud/khadem/issues" 
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-3 p-4 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 rounded-lg transition-all group"
-        >
-          <i class="fab fa-github text-red-500 text-2xl group-hover:scale-110 transition-transform"></i>
-          <div>
-            <h3 class="font-semibold text-white">Report Issues</h3>
-            <p class="text-xs text-gray-400">Found a bug? Let us know</p>
-          </div>
-        </a>
-
-        <a 
-          href="https://github.com/khedrmahmoud/khadem/discussions" 
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-3 p-4 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 hover:border-blue-500/40 rounded-lg transition-all group"
-        >
-          <i class="fas fa-comments text-blue-500 text-2xl group-hover:scale-110 transition-transform"></i>
-          <div>
-            <h3 class="font-semibold text-white">Discussions</h3>
-            <p class="text-xs text-gray-400">Share ideas and ask questions</p>
-          </div>
-        </a>
-
-        <a 
-          href="https://github.com/khedrmahmoud/khadem" 
-          target="_blank"
-          rel="noopener noreferrer"
-          class="flex items-center gap-3 p-4 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/20 hover:border-purple-500/40 rounded-lg transition-all group"
-        >
-          <i class="fas fa-code text-purple-500 text-2xl group-hover:scale-110 transition-transform"></i>
-          <div>
-            <h3 class="font-semibold text-white">Contribute</h3>
-            <p class="text-xs text-gray-400">Help improve Khadem</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Footer Note -->
-    <div class="mt-12 p-6 bg-gradient-to-r from-primary-500/10 to-purple-500/10 border border-primary-500/20 rounded-lg text-center">
-      <p class="text-gray-300 mb-2">
-        <i class="fas fa-heart text-red-500 mr-2"></i>
-        Built with passion for the Dart community by 
-        <a href="https://github.com/khedrmahmoud" target="_blank" rel="noopener noreferrer" class="text-primary-500 hover:text-primary-400 font-semibold">
-          Khedr Mahmoud
-        </a>
-      </p>
-      <p class="text-sm text-gray-400 italic">
-        Empowering developers to build powerful backend applications with the elegance and performance of Dart
-      </p>
-    </div>
   </div>
 </template>
 
 <script setup>
-definePageMeta({
-  layout: 'docs'
-})
+import {
+  RocketLaunchIcon,
+  CubeTransparentIcon,
+  ServerStackIcon,
+  ShieldCheckIcon,
+  CpuChipIcon,
+  CommandLineIcon
+} from '@heroicons/vue/24/outline'
 
-useHead({
-  title: 'Getting Started - Khadem Docs',
-  meta: [
-    {
-      name: 'description',
-      content: 'Get started with Khadem - A powerful, modern Dart backend framework for building high-performance, scalable web applications.'
-    }
-  ]
-})
+const localePath = useLocalePath()
 
-const quickStartCode = `# Install Khadem CLI globally
+const quickStartCode = `
+# Activate the Khadem CLI
 dart pub global activate khadem
 
 # Create a new project
-khadem new --name=my_api
+khadem new --name=my_app
 
-# Navigate to project directory
-cd my_api
+# Enter the directory
+cd my_app
 
 # Install dependencies
 dart pub get
 
-# Start development server with hot reload
+# Start the development server
 khadem serve
-`;
+`
+
+const features = [
+  {
+    title: 'Modular Architecture',
+    description: 'Built on a powerful service container with true dependency injection and modular design principles.',
+    icon: CubeTransparentIcon,
+    bgClass: 'bg-blue-50 dark:bg-blue-900/20',
+    textClass: 'text-blue-600 dark:text-blue-400'
+  },
+  {
+    title: 'High Performance',
+    description: 'Leveraging Dart\'s speed and safety. Async-first design capable of handling high concurrency.',
+    icon: CpuChipIcon,
+    bgClass: 'bg-purple-50 dark:bg-purple-900/20',
+    textClass: 'text-purple-600 dark:text-purple-400'
+  },
+  {
+    title: 'Robust ORM',
+    description: 'Eloquent-style ORM with migrations, relationships, and query building.',
+    icon: ServerStackIcon,
+    bgClass: 'bg-green-50 dark:bg-green-900/20',
+    textClass: 'text-green-600 dark:text-green-400'
+  },
+  {
+    title: 'Security First',
+    description: 'Built-in protection against SQL injection, complete with CORS support. Authentication and robust request validation out of the box.',
+    icon: ShieldCheckIcon,
+    bgClass: 'bg-red-50 dark:bg-red-900/20',
+    textClass: 'text-red-600 dark:text-red-400'
+  },
+  {
+    title: 'Developer Experience',
+    description: 'First-class CLI, hot reload, VS Code extension, and extensive documentation to keep you productive.',
+    icon: CommandLineIcon,
+    bgClass: 'bg-amber-50 dark:bg-amber-900/20',
+    textClass: 'text-amber-600 dark:text-amber-400'
+  },
+  {
+    title: 'Production Ready',
+    description: 'Deployment guides for Docker, Linux, and Cloud platforms. Logging, caching, and task scheduling included.',
+    icon: RocketLaunchIcon,
+    bgClass: 'bg-cyan-50 dark:bg-cyan-900/20',
+    textClass: 'text-cyan-600 dark:text-cyan-400'
+  }
+]
+
+const sectionCards = [
+  {
+    title: "Getting Started",
+    description: "Installation, configuration, and project structure.",
+    count: 5,
+    first: "/docs/getting-started/installation"
+  },
+  {
+    title: "Framework",
+    description: "Architecture, lifecycle, and service providers.",
+    count: 3,
+    first: "/docs/framework/architecture"
+  },
+  {
+    title: "Core Concepts",
+    description: "Routing, middleware, requests, and validation.",
+    count: 7,
+    first: "/docs/core-concepts/routing"
+  },
+  {
+    title: "Database & ORM",
+    description: "Query builder, models, migrations, and relationships.",
+    count: 7,
+    first: "/docs/database-models/database"
+  },
+  {
+    title: "Authentication & Security",
+    description: "Guards, providers, encryption, and authorization.",
+    count: 5,
+    first: "/docs/auth-security/auth"
+  },
+  {
+    title: "Advanced Features",
+    description: "Queues, caching, events, websockets, and storage.",
+    count: 9,
+    first: "/docs/advanced-features/cache"
+  },
+  {
+    title: "Mail",
+    description: "Configuration, drivers, sending emails, and troubleshooting.",
+    count: 5,
+    first: "/docs/mail"
+  },
+  {
+    title: "Testing",
+    description: "HTTP tests, database testing, and assertions.",
+    count: 3,
+    first: "/docs/testing/getting-started"
+  },
+  {
+    title: "Deployment & Tools",
+    description: "Docker, production, monitoring, CLI, and logging.",
+    count: 5,
+    first: "/docs/deployment/docker"
+  }
+]
+
+definePageMeta({
+  layout: 'docs'
+})
 </script>
