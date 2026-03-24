@@ -217,13 +217,28 @@ final postsRelation = User().relation('posts');`
 
 const constrainedLoadingExample = `final users = await User().query
         .withRelations([
+            // Simple nested relation with dot notation
             'posts.comments',
-            {
+            // Relation with custom query constraints
+             {
                 'posts': {
                     'query': (q) => q.where('published', '=', true),
                     'with': ['comments'],
                 }
             }
+            // Relation with custom query constraints and nested relations using With class
+             With('posts', 
+             query: (q) => q.where('published', '=', true),
+             nested: ['comments']
+            ),
+             // More complex example with multiple levels of nesting and constraints
+             With('posts', 
+             query: (q) => q.where('published', '=', true),
+             nested: [
+                 With('comments', query: (q) => q.where('approved', '=', true)),
+                 'tags'
+             ]
+            ), 
         ])
         .get();`
 
