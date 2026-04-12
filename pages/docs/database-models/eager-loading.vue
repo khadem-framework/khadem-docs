@@ -18,6 +18,16 @@
         </section>
 
         <section>
+            <h2 id="nested" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Nested & Advanced Eager
+                Loading</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                You can eager load nested relationships using dot notation or by using the <code>With</code> class,
+                which allows for additional options such as pagination and applying query constraints directly.
+            </p>
+            <CodeBlock :code="nestedExample" language="dart" />
+        </section>
+
+        <section>
             <h2 id="lazy-eager" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Lazy Eager Loading</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
                 Sometimes you may need to load a relationship after the model has already been retrieved. Use the
@@ -40,6 +50,27 @@ for (final book in books) {
   // Author is already loaded, no extra query
   print(book.author?.name);
 }`
+
+const nestedExample = `// Using dot notation for simple nested relations
+final posts = await Post().query.withRelations([
+  'comments.author',    // Loads comments and the author of each comment
+  'author.profile',     // Loads post author and their profile
+]).get();
+
+// Using the With class for more advanced configurations
+final postsAdvanced = await Post().query.withRelations([
+  With('author', nested: ['profile']),
+  With('comments', 
+    nested: [
+      With('author', query: (query) {
+        query.where('is_active', '=', true);
+      })
+    ],
+    paginate: true,
+    page: 1,
+    perPage: 10
+  ),
+]).get();`
 
 const loadExample = `final book = await Book().find(1);
 
