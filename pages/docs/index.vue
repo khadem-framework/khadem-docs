@@ -6,7 +6,7 @@
       <div class="relative z-10 max-w-3xl">
         <div
           class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-sm font-medium text-primary-300 ring-1 ring-inset ring-primary-500/20 mb-6">
-          <span class="mr-2">🚀</span> Khadem v2.0.0 is here
+          <span class="mr-2">🚀</span> Khadem v2.0.x is here
         </div>
         <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6">
           The Dart Backend <br class="hidden sm:block" />

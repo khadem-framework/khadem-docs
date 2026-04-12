@@ -12,9 +12,27 @@
             <span
               class="text-xl font-bold text-gray-900 dark:text-white hidden md:inline-block tracking-tight">Khadem</span>
 
-            <!-- Version Badge -->
-            <span
-              class="hidden sm:inline-flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-700/10 dark:bg-primary-400/10 dark:text-primary-400 dark:ring-primary-400/20 ml-2">v2.0.0</span>
+            <!-- Version Badge / Dropdown -->
+            <div class="relative hidden sm:inline-flex items-center ml-2 group">
+              <button
+                class="flex items-center rounded-full bg-primary-50 px-2 py-0.5 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-700/10 dark:bg-primary-400/10 dark:text-primary-400 dark:ring-primary-400/20 hover:bg-primary-100 dark:hover:bg-primary-400/20 transition-colors cursor-pointer">
+                v2.0.x
+                <!-- <svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg> -->
+              </button>
+              <!-- <div
+                class="absolute left-0 top-full mt-1 hidden group-hover:block w-32 rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black/5 focus:outline-none">
+                <div class="py-1">
+                  <a href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">v2.0.x
+                    (Current)</a>
+                  <a href="#"
+                    class="block px-4 py-2 text-sm text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">v1.x
+                    (Legacy)</a>
+                </div>
+              </div> -->
+            </div>
           </NuxtLink>
 
           <!-- Right Side Actions -->

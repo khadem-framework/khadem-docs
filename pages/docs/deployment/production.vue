@@ -23,7 +23,8 @@
 
     <section>
       <h2 id="process">Build and process management</h2>
-      <p>Compile to a native executable and run it under a supervisor such as systemd.</p>
+      <p>Khadem includes a build command out-of-the-box that scaffolds a production-ready Dockerfile and
+        docker-compose.yml tailored for your specific services dependencies.</p>
       <CodeBlock :code="processExample" language="bash" />
     </section>
 
@@ -63,9 +64,14 @@ const configOverrideExample = `{
   }
 }`
 
-const processExample = `dart pub get
+const processExample = `# For a basic native build:
+dart pub get
 dart compile exe lib/main.dart -o bin/server
-./bin/server --port=9000 --socket-port=8080`
+./bin/server --port=9000 --socket-port=8080
+
+# Recommended Docker setup:
+khadem build --services=mysql,redis
+docker compose up -d --build`
 
 const storageExample = `# Public files symlink (run once per release)
 khadem storage:link

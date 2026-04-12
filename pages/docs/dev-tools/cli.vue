@@ -52,6 +52,7 @@ const localePath = useLocalePath()
 const coreCommands = `khadem new --name=my_app
 khadem serve
 khadem serve --port=9001 --watch
+khadem build --services=mysql,redis,sqlite
 khadem storage:link
 khadem version
 khadem --version`
