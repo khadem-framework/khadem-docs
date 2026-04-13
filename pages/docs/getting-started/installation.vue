@@ -82,16 +82,23 @@
       <h2 id="verify-installation" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">2. Verify Installation
       </h2>
       <p class="text-gray-600 dark:text-gray-300 mb-4">
-        Once installed, verifying the installation is as simple as running the version command.
+        Once installed, verify the CLI is available by running the base <code>khadem</code> command.
       </p>
 
       <CodeBlock :code="verifyCode" language="bash" />
 
       <div class="mt-4">
         <p class="text-gray-600 dark:text-gray-300 mb-2">You should see output similar to:</p>
-        <pre class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg font-mono text-sm text-gray-700 dark:text-gray-300">[INFO] 🚀 Khadem Framework CLI
-[INFO] 📦 Version: 2.0.0
-[INFO] 🎯 Dart SDK: >=3.8.0 <4.0.0</pre>
+        <pre class="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg font-mono text-sm text-gray-700 dark:text-gray-300">Khadem Dart CLI
+
+Usage: khadem &lt;command&gt; [arguments]
+
+Global options:
+-h, --help    Print this usage information.
+
+Available commands:
+...
+</pre>
       </div>
     </section>
 
@@ -117,7 +124,7 @@ onMounted(() => {
 })
 
 const installCode = `dart pub global activate khadem`
-const verifyCode = `khadem version`
+const verifyCode = `khadem`
 const updateCode = `dart pub global activate khadem`
 
 const pagination = [
