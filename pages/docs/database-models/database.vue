@@ -108,11 +108,19 @@ const transactionExample = `await DB.transaction(() async {
 
 const schemaExample = `final schema = DB.schema;
 
-// Example: use schema builder in migrations
-// await schema.create('users', (table) {
-//   table.id();
-//   table.string('name');
-// });`
+// Create table
+schema.create('users', (table) {
+  table.id();
+  table.string('name');
+  table.string('email').unique();
+});
+
+// Alter existing table
+schema.table('users', (table) {
+  table.string('phone').nullable();
+  table.string('name', 150).change();
+  table.dropColumn('temporary_token');
+});`
 
 const pagination = [
     { label: 'Previous', path: '/docs/core-concepts/service-providers', title: 'Service Providers' },
