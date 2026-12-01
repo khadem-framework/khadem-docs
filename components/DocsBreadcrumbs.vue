@@ -33,9 +33,11 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { docsNavigation } from '~/config/docs-navigation'
+import { useDocsVersion } from '~/composables/useDocsVersion'
 
 const route = useRoute()
 const localePath = useLocalePath()
+const { versionedPath } = useDocsVersion()
 
 const normalizePath = (value) => {
     if (!value) return '/'
@@ -51,7 +53,7 @@ const matchedEntry = computed(() => {
 
     for (const section of docsNavigation) {
         const item = section.items.find((navItem) => {
-            return normalizePath(localePath(navItem.path)) === current
+            return normalizePath(localePath(versionedPath(navItem.path))) === current
         })
 
         if (item) {
