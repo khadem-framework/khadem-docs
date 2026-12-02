@@ -33,6 +33,31 @@
               <code>X-XSS-Protection: 0</code> along with <code>Permissions-Policy</code>,
               <code>Cross-Origin-Opener-Policy</code>, and <code>Cross-Origin-Resource-Policy</code>.
             </li>
+            <li>
+              <strong>UTC DateTimeCast Symmetry:</strong> <code>DateTimeCast.get()</code> now reconstructs
+              bare stored timestamps (<code>YYYY-MM-DD HH:MM:SS</code>) as UTC while preserving explicit offsets.
+            </li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800">
+          <h3 class="font-bold text-sky-900 dark:text-sky-300 mb-2">New Ecosystem & Runtime Capabilities</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-sky-800 dark:text-sky-300">
+            <li>
+              <strong>Smart Schema Alterations:</strong> <code>Migrator</code> detects column changes across MySQL and SQLite
+              and converts existing-table creates into safe <code>ALTER TABLE</code> updates.
+            </li>
+            <li>
+              <strong>Reactive Queue Worker & Isolates:</strong> <code>QueueWorker</code> wakes instantly on
+              <code>onJobPushed</code>, supports <code>concurrency</code>, and runs <code>ShouldRunInIsolate</code> jobs via <code>Isolate.run()</code>.
+            </li>
+            <li>
+              <strong>S3-Compatible Storage Package:</strong> Standalone <code>packages/s3_storage</code> client with SigV4,
+              multipart stream uploads, and presigned URLs.
+            </li>
+            <li>
+              <strong>Localization Improvements:</strong> Nested/array field fallback in <code>Lang.getField()</code>,
+              regional base locale fallback, and <code>APP_FALLBACK_LOCALE</code> environment support.
+            </li>
           </ul>
         </div>
       </div>
