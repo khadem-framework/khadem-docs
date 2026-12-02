@@ -39,7 +39,7 @@
                 </h3>
                 <ul class="space-y-0.5">
                   <li v-for="item in section.items" :key="item.path">
-                    <NuxtLink :to="localePath(item.path)" @click="closeMobileMenu"
+                    <NuxtLink :to="localePath(versionedPath(item.path))" @click="closeMobileMenu"
                       class="group flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors duration-150 relative"
                       :class="[
                         isActive(item.path)
@@ -59,6 +59,31 @@
 
         <!-- Main Content Area -->
         <main class="flex-1 min-w-0 py-8 lg:py-10">
+          <!-- Non-Latest Version Banner (Next Preview or Archived Release) -->
+          <div
+            v-if="isLegacyVersion"
+            class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm"
+            :class="currentVersion.status === 'next'
+              ? 'border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-800/60 dark:bg-sky-900/20 dark:text-sky-200'
+              : 'border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-800/60 dark:bg-amber-900/20 dark:text-amber-200'"
+          >
+            <div v-if="currentVersion.status === 'next'">
+              You are viewing preview documentation for upcoming <strong>Khadem {{ currentVersion.releaseTag }}</strong> (unreleased <code>dev</code> branch).
+            </div>
+            <div v-else>
+              You are viewing documentation for <strong>Khadem {{ currentVersion.releaseTag }}</strong> ({{ currentVersion.status }}).
+            </div>
+            <NuxtLink
+              :to="localePath(switchVersionPath(latestVersion))"
+              class="font-semibold underline underline-offset-2"
+              :class="currentVersion.status === 'next'
+                ? 'text-sky-900 hover:text-sky-700 dark:text-sky-200 dark:hover:text-sky-100'
+                : 'text-amber-900 hover:text-amber-700 dark:text-amber-200 dark:hover:text-amber-100'"
+            >
+              Switch to {{ latestVersion.label }} &rarr;
+            </NuxtLink>
+          </div>
+
           <!-- Breadcrumbs -->
           <div class="mb-6 hidden sm:block">
             <DocsBreadcrumbs />
@@ -87,7 +112,7 @@
 
           <!-- Page Navigation (Next/Prev) -->
           <div class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <NuxtLink v-if="prevPage" :to="localePath(prevPage.path)"
+            <NuxtLink v-if="prevPage" :to="localePath(versionedPath(prevPage.path))"
               class="group block p-4 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:shadow-sm">
               <span
                 class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400">Previous</span>
@@ -102,7 +127,7 @@
             </NuxtLink>
             <div v-else></div>
 
-            <NuxtLink v-if="nextPage" :to="localePath(nextPage.path)"
+            <NuxtLink v-if="nextPage" :to="localePath(versionedPath(nextPage.path))"
               class="group block p-4 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-primary-500 dark:hover:border-primary-500 transition-all hover:shadow-sm text-right">
               <span
                 class="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400">Next</span>
@@ -145,19 +170,21 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute } from 'vue-router'
-import { docsNavigation } from '~/config/docs-navigation'
+import { getDocsNavigation } from '~/config/docs-navigation'
+import { useDocsVersion } from '~/composables/useDocsVersion'
 import AppHeader from '~/components/AppHeader.vue'
 import AppFooter from '~/components/AppFooter.vue'
 import DocsBreadcrumbs from '~/components/DocsBreadcrumbs.vue'
 
 const route = useRoute()
 const localePath = useLocalePath()
+const { currentVersion, latestVersion, isLegacyVersion, versionedPath, switchVersionPath } = useDocsVersion()
 const mobileMenuOpen = ref(false)
 const tocLinks = ref([])
 const activeTocId = ref('')
 
-// Navigation
-const navigation = docsNavigation
+// Navigation filtered for the active version
+const navigation = computed(() => getDocsNavigation(currentVersion.value.id))
 
 const toggleMobileMenu = () => mobileMenuOpen.value = !mobileMenuOpen.value
 const closeMobileMenu = () => mobileMenuOpen.value = false
@@ -173,13 +200,13 @@ const normalizePath = (value) => {
 
 const isActive = (path) => {
   const current = normalizePath(route.path)
-  const localized = normalizePath(localePath(path))
+  const localized = normalizePath(localePath(versionedPath(path)))
   return current === localized
 }
 
 // Flatten navigation for easy next/prev lookup
 const flatNavigation = computed(() => {
-  return navigation.reduce((acc, section) => {
+  return navigation.value.reduce((acc, section) => {
     return [...acc, ...section.items]
   }, [])
 })
@@ -187,7 +214,7 @@ const flatNavigation = computed(() => {
 const currentIndex = computed(() => {
   const current = normalizePath(route.path)
   return flatNavigation.value.findIndex(item => {
-    return normalizePath(localePath(item.path)) === current
+    return normalizePath(localePath(versionedPath(item.path))) === current
   })
 })
 

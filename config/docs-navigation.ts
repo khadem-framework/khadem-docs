@@ -1,6 +1,8 @@
 export type DocsNavItem = {
   title: string
   path: string
+  /** Optional list of version IDs where this page is available (defaults to all versions). */
+  versions?: string[]
 }
 
 export type DocsNavSection = {
@@ -17,16 +19,14 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Creating a Project', path: '/docs/getting-started/creating-project' },
       { title: 'Folder Structure', path: '/docs/getting-started/folder-structure' },
       { title: 'Configuration', path: '/docs/getting-started/configuration' },
-      // { title: 'Migration Guide', path: '/docs/getting-started/migration-guide' }
+      { title: 'Migration Guide', path: '/docs/getting-started/migration-guide', versions: ['v2.2'] }
     ]
   },
   {
     title: 'Framework',
     items: [
       { title: 'Architecture', path: '/docs/framework/architecture' },
-      { title: 'Application Lifecycle', path: '/docs/framework/lifecycle' },
-      // { title: 'Contracts & Facades', path: '/docs/framework/contracts-facades' },
-      // { title: 'Modules', path: '/docs/framework/modules' }
+      { title: 'Application Lifecycle', path: '/docs/framework/lifecycle' }
     ]
   },
   {
@@ -38,8 +38,7 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Middleware', path: '/docs/core-concepts/middleware' },
       { title: 'Validation', path: '/docs/core-concepts/validation' },
       { title: 'Service Container', path: '/docs/core-concepts/container' },
-      { title: 'Service Providers', path: '/docs/core-concepts/service-providers' },
-      // { title: 'Scheduling Basics', path: '/docs/core-concepts/scheduler' }
+      { title: 'Service Providers', path: '/docs/core-concepts/service-providers' }
     ]
   },
   {
@@ -50,18 +49,18 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Models', path: '/docs/database-models/models' },
       { title: 'Relationships', path: '/docs/database-models/relationships' },
       { title: 'Eager Loading', path: '/docs/database-models/eager-loading' },
-      { title: 'Migrations', path: '/docs/database-models/migrations' },
-      // { title: 'ORM Advanced Features', path: '/docs/database-models/orm' }
+      { title: 'Migrations', path: '/docs/database-models/migrations' }
     ]
   },
   {
     title: 'Authentication & Security',
     items: [
       { title: 'Authentication Overview', path: '/docs/auth-security/auth' },
-      // { title: 'Guards', path: '/docs/auth-security/guards' },
       { title: 'Auth Middleware', path: '/docs/auth-security/middleware' },
       { title: 'Token Management', path: '/docs/auth-security/tokens' },
-      // { title: 'Authorization', path: '/docs/auth-security/authorization' },
+      { title: 'Authorization (Gate & Policy)', path: '/docs/auth-security/authorization', versions: ['v2.2'] },
+      { title: 'MFA (TOTP) & Recovery', path: '/docs/auth-security/mfa', versions: ['v2.2'] },
+      { title: 'Rate Limiting & Proxies', path: '/docs/auth-security/rate-limiting', versions: ['v2.2'] },
       { title: 'Security Hardening', path: '/docs/auth-security/security' }
     ]
   },
@@ -74,7 +73,6 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Queue System', path: '/docs/advanced-features/queue' },
       { title: 'Task Scheduling', path: '/docs/advanced-features/scheduler' },
       { title: 'Localization', path: '/docs/advanced-features/localization' },
-      // { title: 'Validation Deep Dive', path: '/docs/advanced-features/validation' },
       { title: 'Storage', path: '/docs/advanced-features/storage' },
       { title: 'WebSockets', path: '/docs/advanced-features/websockets' },
       { title: 'Exception Handling', path: '/docs/advanced-features/exceptions' }
@@ -100,11 +98,21 @@ export const docsNavigation: DocsNavSection[] = [
   {
     title: 'Deployment',
     items: [
-      // { title: 'Docker', path: '/docs/deployment/docker' },
       { title: 'Production', path: '/docs/deployment/production' },
       { title: 'Monitoring', path: '/docs/deployment/monitoring' }
     ]
   }
 ]
 
-export const allDocsItems = docsNavigation.flatMap(section => section.items)
+export const getDocsNavigation = (versionId: string): DocsNavSection[] => {
+  return docsNavigation
+    .map((section) => ({
+      ...section,
+      items: section.items.filter(
+        (item) => !item.versions || item.versions.includes(versionId)
+      )
+    }))
+    .filter((section) => section.items.length > 0)
+}
+
+export const allDocsItems = docsNavigation.flatMap((section) => section.items)
