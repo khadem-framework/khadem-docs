@@ -91,6 +91,16 @@
             <CodeBlock :code="assetExample" language="dart" />
         </section>
 
+        <section>
+            <h2 id="s3-storage" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">S3-Compatible Object Storage (<code>s3_storage</code>)</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Starting in v2.2, Khadem includes the standalone, framework-agnostic <code>s3_storage</code> package
+                under <code>packages/s3_storage</code> for AWS S3, MinIO, Cloudflare R2, and Backblaze B2 using AWS Signature v4.
+                It supports object CRUD, streaming multipart uploads, and presigned GET/PUT URLs.
+            </p>
+            <CodeBlock :code="s3Example" language="dart" />
+        </section>
+
     </div>
 </template>
 
@@ -183,6 +193,43 @@ final savedPath = await Asset.storeFile('avatars/user.png', bytes);
 // Convenience utilities
 final exists = await Asset.fileExists(savedPath);
 final extension = Asset.getFileExtension('report.pdf');`
+
+const s3Example = `import 'package:s3_storage/s3_storage.dart';
+
+final s3 = S3Storage(
+  endpoint: 'https://s3.us-east-1.amazonaws.com',
+  region: 'us-east-1',
+  accessKey: 'YOUR_ACCESS_KEY',
+  secretKey: 'YOUR_SECRET_KEY',
+  bucket: 'my-app-bucket',
+);
+
+// Upload object with custom metadata
+await s3.putObject(
+  key: 'exports/report.txt',
+  body: 'Hello S3 from Khadem!',
+  contentType: 'text/plain',
+  options: const PutObjectOptions(metadata: {'env': 'production'}),
+);
+
+// Stream large files via automatic multipart upload
+await s3.uploadStreamMultipart(
+  key: 'backups/archive.tar.gz',
+  stream: File('archive.tar.gz').openRead(),
+);
+
+// Generate presigned GET and PUT URLs
+final downloadUrl = s3.presignGetObject(
+  key: 'exports/report.txt',
+  expiresIn: const Duration(minutes: 15),
+);
+final uploadUrl = s3.presignPutObject(
+  key: 'uploads/avatar.png',
+  contentType: 'image/png',
+  expiresIn: const Duration(minutes: 10),
+);
+
+s3.close();`
 
 const pagination = [
     { label: 'Previous', path: '/docs/v2.2/advanced-features/cache', title: 'Cache' },
