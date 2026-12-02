@@ -32,7 +32,9 @@
               class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium capitalize"
               :class="version.status === 'latest'
                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300'
-                : 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300'"
+                : version.status === 'next'
+                  ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300'
+                  : 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300'"
             >
               {{ version.status }}
             </span>

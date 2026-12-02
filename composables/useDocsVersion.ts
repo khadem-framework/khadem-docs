@@ -1,9 +1,17 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { getDocsNavigation } from '~/config/docs-navigation'
 import { docsVersions, latestDocsVersion, type DocsVersion } from '~/config/versions'
 
 const stripLocalePrefix = (path: string): string => {
   return path.replace(/^\/(en|ar)(?=\/|$)/, '') || '/'
+}
+
+const normalizeTrailingSlash = (path: string): string => {
+  if (path.length > 1 && path.endsWith('/')) {
+    return path.slice(0, -1)
+  }
+  return path
 }
 
 export const useDocsVersion = () => {
@@ -11,18 +19,18 @@ export const useDocsVersion = () => {
 
   /**
    * Detects the active documentation version from the current route path.
-   * Archived versions live under `/docs/vX.Y/...`, while the latest version lives under `/docs/...`.
+   * Versioned tracks live under `/docs/vX.Y/...`, while the latest release lives under `/docs/...`.
    */
   const currentVersion = computed<DocsVersion>(() => {
     const cleanPath = stripLocalePrefix(route.path)
 
-    const matchedArchived = docsVersions.find(
+    const matchedTrack = docsVersions.find(
       (v) =>
         v.basePath !== '/docs' &&
         (cleanPath === v.basePath || cleanPath.startsWith(`${v.basePath}/`))
     )
 
-    return matchedArchived ?? latestDocsVersion
+    return matchedTrack ?? latestDocsVersion
   })
 
   const isLegacyVersion = computed(() => currentVersion.value.status !== 'latest')
@@ -45,10 +53,11 @@ export const useDocsVersion = () => {
   }
 
   /**
-   * Given the current route, returns the equivalent path in `targetVersion`.
+   * Given the current route, returns the equivalent path in `targetVersion`,
+   * falling back to `targetVersion.basePath` if that page does not exist in `targetVersion`.
    */
   const switchVersionPath = (targetVersion: DocsVersion): string => {
-    const cleanPath = stripLocalePrefix(route.path)
+    const cleanPath = normalizeTrailingSlash(stripLocalePrefix(route.path))
     const active = currentVersion.value
 
     if (!cleanPath.startsWith('/docs')) {
@@ -60,8 +69,18 @@ export const useDocsVersion = () => {
         ? cleanPath.slice('/docs'.length)
         : cleanPath.slice(active.basePath.length)
 
+    const canonicalCandidate = normalizeTrailingSlash(`/docs${relativeSubpath}`)
+    const targetNavItems = getDocsNavigation(targetVersion.id).flatMap((s) => s.items)
+    const existsInTarget = targetNavItems.some(
+      (item) => normalizeTrailingSlash(item.path) === canonicalCandidate
+    )
+
+    if (!existsInTarget && canonicalCandidate !== '/docs') {
+      return targetVersion.basePath
+    }
+
     if (targetVersion.basePath === '/docs') {
-      return `/docs${relativeSubpath}` || '/docs'
+      return canonicalCandidate || '/docs'
     }
 
     return `${targetVersion.basePath}${relativeSubpath}` || targetVersion.basePath
