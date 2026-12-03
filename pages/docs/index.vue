@@ -6,7 +6,7 @@
       <div class="relative z-10 max-w-3xl">
         <div
           class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-sm font-medium text-primary-300 ring-1 ring-inset ring-primary-500/20 mb-6">
-          <span class="mr-2">🛡️</span> Khadem v2.2 &mdash; Zero-Trust Security
+          <span class="mr-2">⚡</span> Khadem v2.3 &mdash; Database, OpenAPI 3.1 &amp; Production Server
         </div>
         <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6">
           The Dart Backend <br class="hidden sm:block" />
@@ -180,14 +180,14 @@ const sectionCards = [
   },
   {
     title: "Core Concepts",
-    description: "Routing, middleware, requests, and validation.",
-    count: 7,
+    description: "Routing, middleware, requests, validation, and OpenAPI 3.1 DTOs.",
+    count: 8,
     first: "/docs/core-concepts/routing"
   },
   {
     title: "Database & ORM",
-    description: "Query builder, models, migrations, and relationships.",
-    count: 7,
+    description: "PostgreSQL/MySQL/SQLite, pooling, models, migrations, and smart seeding.",
+    count: 8,
     first: "/docs/database-models/database"
   },
   {

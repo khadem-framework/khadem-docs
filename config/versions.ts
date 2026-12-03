@@ -19,12 +19,22 @@ export interface DocsVersion {
 
 export const docsVersions: DocsVersion[] = [
   {
-    id: 'v2.2',
-    label: 'v2.2 (Latest)',
-    releaseTag: 'v2.2.0',
+    id: 'v2.3',
+    label: 'v2.3 (Latest)',
+    releaseTag: 'v2.3.0',
     releaseDate: '2026-12-03',
     status: 'latest',
     basePath: '/docs',
+    summary:
+      'First-party PostgreSQL driver, bounded DatabaseConnectionPool with read/write replicas, ORM savepoints/optimistic locking/soft-delete scopes/N+1 detector, dependency-ordered Smart Seeding & FakeData, Typed RequestDto & automatic OpenAPI 3.1/Swagger generation, native TLS/ALPN, CompressionMiddleware, and zero-downtime ServerCluster rolling restarts.'
+  },
+  {
+    id: 'v2.2',
+    label: 'v2.2',
+    releaseTag: 'v2.2.0',
+    releaseDate: '2026-12-03',
+    status: 'maintained',
+    basePath: '/docs/v2.2',
     summary:
       'Zero-Trust security hardening (PBKDF2-HMAC-SHA256, SecurityUtils, OWASP headers, CsrfMiddleware, Gate & Policy, TOTP MFA, Refresh Token reuse detection, TrustedProxyMiddleware, Distributed Redis Rate Limiting, khadem security:audit), standalone s3_storage package, smart Migrator schema alterations, and reactive isolate queue workers.'
   },

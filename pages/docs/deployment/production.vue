@@ -33,6 +33,12 @@
       <CodeBlock :code="storageExample" language="bash" />
     </section>
 
+    <section>
+      <h2 id="tls-and-compression">Native TLS, Compression &amp; Zero-Downtime Rolling Restarts (v2.3)</h2>
+      <p>Configure native HTTPS with ALPN via <code>TlsConfig</code>, enable negotiated <code>gzip</code>/<code>deflate</code> streaming compression via <code>CompressionMiddleware</code>, and replace worker isolates without dropping in-flight requests using <code>ServerCluster.rollingRestart()</code>.</p>
+      <CodeBlock :code="clusterExample" language="dart" />
+    </section>
+
 
 
   </div>
@@ -80,6 +86,32 @@ khadem storage:link
 storage/logs/
 storage/database/
 storage/app/public/`
+
+const clusterExample = `import 'package:khadem/http.dart';
+import 'package:khadem/support.dart';
+
+void configureWorker(Server server) {
+  server.applyMiddleware([
+    CompressionMiddleware(minLength: 1024),
+  ]);
+}
+
+Future<void> main() async {
+  final cluster = ServerCluster(
+    port: 443,
+    instances: 4,
+    tls: TlsConfig.fromFiles(
+      certificateChainPath: '/etc/ssl/certs/fullchain.pem',
+      privateKeyPath: '/etc/ssl/private/privkey.pem',
+    ),
+    drainTimeout: const Duration(seconds: 15),
+    onInit: configureWorker,
+  );
+
+  await cluster.start();
+  // Later, perform zero-downtime sequential worker replacement:
+  // await cluster.rollingRestart();
+}`
 
 const pagination = [
   { label: 'Previous', path: '/docs/dev-tools/logging', title: 'Logging' },

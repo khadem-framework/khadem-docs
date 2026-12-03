@@ -19,7 +19,7 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Creating a Project', path: '/docs/getting-started/creating-project' },
       { title: 'Folder Structure', path: '/docs/getting-started/folder-structure' },
       { title: 'Configuration', path: '/docs/getting-started/configuration' },
-      { title: 'Migration Guide', path: '/docs/getting-started/migration-guide', versions: ['v2.2'] }
+      { title: 'Migration Guide', path: '/docs/getting-started/migration-guide', versions: ['v2.2', 'v2.3'] }
     ]
   },
   {
@@ -37,6 +37,7 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Response System', path: '/docs/core-concepts/response' },
       { title: 'Middleware', path: '/docs/core-concepts/middleware' },
       { title: 'Validation', path: '/docs/core-concepts/validation' },
+      { title: 'Typed APIs & OpenAPI 3.1', path: '/docs/core-concepts/openapi', versions: ['v2.3'] },
       { title: 'Service Container', path: '/docs/core-concepts/container' },
       { title: 'Service Providers', path: '/docs/core-concepts/service-providers' }
     ]
@@ -49,7 +50,8 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Models', path: '/docs/database-models/models' },
       { title: 'Relationships', path: '/docs/database-models/relationships' },
       { title: 'Eager Loading', path: '/docs/database-models/eager-loading' },
-      { title: 'Migrations', path: '/docs/database-models/migrations' }
+      { title: 'Migrations', path: '/docs/database-models/migrations' },
+      { title: 'Smart Seeding', path: '/docs/database-models/seeding', versions: ['v2.3'] }
     ]
   },
   {
@@ -58,9 +60,9 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Authentication Overview', path: '/docs/auth-security/auth' },
       { title: 'Auth Middleware', path: '/docs/auth-security/middleware' },
       { title: 'Token Management', path: '/docs/auth-security/tokens' },
-      { title: 'Authorization (Gate & Policy)', path: '/docs/auth-security/authorization', versions: ['v2.2'] },
-      { title: 'MFA (TOTP) & Recovery', path: '/docs/auth-security/mfa', versions: ['v2.2'] },
-      { title: 'Rate Limiting & Proxies', path: '/docs/auth-security/rate-limiting', versions: ['v2.2'] },
+      { title: 'Authorization (Gate & Policy)', path: '/docs/auth-security/authorization', versions: ['v2.2', 'v2.3'] },
+      { title: 'MFA (TOTP) & Recovery', path: '/docs/auth-security/mfa', versions: ['v2.2', 'v2.3'] },
+      { title: 'Rate Limiting & Proxies', path: '/docs/auth-security/rate-limiting', versions: ['v2.2', 'v2.3'] },
       { title: 'Security Hardening', path: '/docs/auth-security/security' }
     ]
   },

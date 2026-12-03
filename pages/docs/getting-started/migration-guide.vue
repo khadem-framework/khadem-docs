@@ -3,9 +3,42 @@
     <header class="mb-10">
       <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Migration Guide</h1>
       <p class="text-xl text-gray-600 dark:text-gray-300">
-        Upgrade instructions for Khadem v2.2 (from v2.1) as well as legacy 1.x to 2.0 notes.
+        Upgrade instructions for Khadem v2.3 (from v2.2), v2.2 (from v2.1), and legacy 1.x to 2.0 notes.
       </p>
     </header>
+
+    <section>
+      <h2 id="v2-3-upgrade" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Upgrading from v2.2 to v2.3</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Khadem v2.3 delivers first-party PostgreSQL, pooled read/write replicas, ORM integrity, OpenAPI 3.1 DTOs, native TLS/compression, and full AOT compatibility:
+      </p>
+
+      <div class="grid grid-cols-1 gap-4 mt-4 mb-6">
+        <div class="p-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800">
+          <h3 class="font-bold text-amber-900 dark:text-amber-300 mb-2">SDK &amp; Dependency Requirements</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-amber-800 dark:text-amber-300">
+            <li>
+              <strong>Dart SDK &gt;=3.10.0:</strong> Update <code>environment.sdk</code> in your app's <code>pubspec.yaml</code> to
+              <code>'&gt;=3.10.0 &lt;4.0.0'</code> and dependency constraint to <code>khadem: ^2.3.0</code>.
+            </li>
+            <li>
+              <strong>No <code>dart:mirrors</code>:</strong> Project config loading, command discovery, and <code>db:seed</code> now run via
+              <code>DartScriptRunner</code> (isolate + AOT subprocess fallback) with zero reflection dependency.
+            </li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+          <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-2">New v2.3 Highlights</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-emerald-800 dark:text-emerald-300">
+            <li><strong>PostgreSQL &amp; Pooling:</strong> Native <code>postgres</code> driver, bounded <code>DatabaseConnectionPool</code>, and <code>readTable</code>/<code>writeTable</code> replica routing.</li>
+            <li><strong>Typed DTOs &amp; OpenAPI 3.1:</strong> Strongly-typed <code>RequestDto&lt;T&gt;</code> routes and automatic <code>OpenApiGenerator</code> / Swagger UI endpoints.</li>
+            <li><strong>Server Performance &amp; TLS:</strong> Native <code>TlsConfig</code> with ALPN, <code>CompressionMiddleware</code>, and zero-downtime <code>ServerCluster.rollingRestart()</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <CodeBlock :code="v23UpgradeExample" language="yaml" />
+    </section>
 
     <section>
       <h2 id="v2-2-upgrade" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Upgrading from v2.1 to v2.2</h2>
@@ -82,6 +115,12 @@
 </template>
 
 <script setup lang="ts">
+const v23UpgradeExample = `environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  khadem: ^2.3.0`
+
 const v22UpgradeExample = `import 'package:khadem/khadem.dart';
 import 'package:khadem/support.dart';
 

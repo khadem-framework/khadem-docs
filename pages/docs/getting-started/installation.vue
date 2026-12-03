@@ -19,7 +19,7 @@
         <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-400">
           <li class="flex items-start">
             <span class="mr-2">•</span>
-            Dart SDK 3.8.0 or higher
+            Dart SDK 3.10.0 or higher
           </li>
           <li class="flex items-start">
             <span class="mr-2">•</span>

@@ -50,6 +50,22 @@
             <CodeBlock :code="schemaExample" language="dart" />
         </section>
 
+        <section>
+            <h2 id="postgresql-and-pooling" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">PostgreSQL, Pooling &amp; Replicas (v2.3)</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Khadem supports PostgreSQL, MySQL, and SQLite with bounded connection pools (<code>ConnectionPoolConfig</code>), read/write replica routing with sticky-write affinity, and <code>NPlusOneDetector</code> in development mode.
+            </p>
+            <CodeBlock :code="postgresPoolExample" language="dart" />
+        </section>
+
+        <section>
+            <h2 id="savepoints-and-locking" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Savepoints &amp; Optimistic Locking</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Nested database transactions automatically use SQL savepoints via <code>SavepointConnection</code>, while models using <code>OptimisticLocking</code> prevent lost concurrent updates via <code>OptimisticLockException</code>.
+            </p>
+            <CodeBlock :code="savepointExample" language="dart" />
+        </section>
+
 
 
     </div>
@@ -120,6 +136,33 @@ schema.table('users', (table) {
   table.string('phone').nullable();
   table.string('name', 150).change();
   table.dropColumn('temporary_token');
+});`
+
+const postgresPoolExample = `// Configure PostgreSQL with bounded pool & read replicas
+final dbConfig = {
+  'driver': 'postgres',
+  'host': '127.0.0.1',
+  'port': 5432,
+  'database': 'app_prod',
+  'username': 'postgres',
+  'password': 'secret',
+  'pool': {'min_size': 2, 'max_size': 16},
+  'read': [
+    {'host': 'replica-1.internal', 'port': 5432},
+  ],
+  'sticky': true,
+};
+
+// Explicit read vs write routing via DB facade
+final users = await DB.readTable('users').where('active', '=', true).get();
+await DB.writeTable('users').where('id', '=', 1).update({'last_seen': DateTime.now().toUtc()});`
+
+const savepointExample = `// Nested transaction automatically uses SAVEPOINT / RELEASE SAVEPOINT
+await DB.transaction(() async {
+  await DB.table('accounts').where('id', '=', 1).update({'balance': 900});
+  await DB.transaction(() async {
+    await DB.table('ledger').insert({'account_id': 1, 'delta': -100});
+  });
 });`
 
 const pagination = [
