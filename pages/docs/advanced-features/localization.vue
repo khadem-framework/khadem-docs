@@ -41,9 +41,11 @@
         </section>
 
         <section>
-            <h2 id="fields" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Field labels</h2>
+            <h2 id="fields" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Field labels & Nested Fallback</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
                 Use <code>Lang.getField</code> for translating field labels in forms and validation errors.
+                When translating nested or array paths (for example <code>groups.0.name</code>), Khadem automatically
+                strips numeric indices (<code>groups.name</code>) and falls back to the leaf key (<code>name</code>) if needed.
             </p>
             <CodeBlock :code="fieldExample" language="dart" />
         </section>
@@ -68,7 +70,10 @@
             <h2 id="locale-switching" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Locale switching
             </h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                You can change the active locale globally or per-request.
+                You can change the active locale globally or per-request. Regional tags such as
+                <code>en-US</code> or <code>ar_EG</code> automatically fall back to their base locale (<code>en</code> or <code>ar</code>),
+                and <code>SetLocaleMiddleware</code> parses incoming <code>Accept-Language</code> headers per request.
+                You can also configure <code>APP_LOCALE</code> and <code>APP_FALLBACK_LOCALE</code> in <code>.env</code>.
             </p>
             <CodeBlock :code="localeExample" language="dart" />
         </section>
@@ -136,9 +141,11 @@ const retrievingExample = `// lang/en/messages.json
 final msg = Lang.t('messages.welcome');`
 
 const fieldExample = `// lang/en/fields.json
-// {"email": "Email address"}
+// {"email": "Email address", "groups.name": "Group Name", "start_time": "Start Time"}
 
-final label = Lang.getField('email');`
+final label = Lang.getField('email'); // "Email address"
+final indexed = Lang.getField('groups.0.name'); // "Group Name"
+final leaf = Lang.getField('schedule_days.0.start_time'); // "Start Time"`
 
 const paramsExample = `// lang/en/messages.json
 // {"welcome": "Welcome, :name"}

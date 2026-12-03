@@ -20,21 +20,21 @@ export interface DocsVersion {
 export const docsVersions: DocsVersion[] = [
   {
     id: 'v2.2',
-    label: 'v2.2 (Next)',
-    releaseTag: 'v2.2.0-dev',
-    releaseDate: 'Upcoming',
-    status: 'next',
-    basePath: '/docs/v2.2',
+    label: 'v2.2 (Latest)',
+    releaseTag: 'v2.2.0',
+    releaseDate: '2026-12-03',
+    status: 'latest',
+    basePath: '/docs',
     summary:
-      'Zero-Trust security hardening: PBKDF2-HMAC-SHA256 password hashing, SecurityUtils, modern OWASP headers, CsrfMiddleware, Gate & Policy authorization, RFC 6238 TOTP MFA, Refresh Token reuse detection, TrustedProxyMiddleware, Distributed Redis Rate Limiting, and khadem security:audit.'
+      'Zero-Trust security hardening (PBKDF2-HMAC-SHA256, SecurityUtils, OWASP headers, CsrfMiddleware, Gate & Policy, TOTP MFA, Refresh Token reuse detection, TrustedProxyMiddleware, Distributed Redis Rate Limiting, khadem security:audit), standalone s3_storage package, smart Migrator schema alterations, and reactive isolate queue workers.'
   },
   {
     id: 'v2.1',
-    label: 'v2.1 (Latest)',
+    label: 'v2.1',
     releaseTag: 'v2.1.0',
     releaseDate: '2026-02-18',
-    status: 'latest',
-    basePath: '/docs',
+    status: 'maintained',
+    basePath: '/docs/v2.1',
     summary:
       'Security & architectural hardening: strict router validation, exception sanitization, SQL identifier quoting, secure cookie defaults, CRLF header protection, and thread-safe file cache.'
   },

@@ -56,12 +56,22 @@
         <section>
             <h2 id="workers" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Running workers</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                Khadem provides a built-in queue worker that can be started programmatically via
-                <code>Khadem.queue.startWorker()</code>. You can also enable automatic worker startup
-                via configuration (<code>queue.auto_start</code>). This is useful for long-running
-                processes such as background job processors.
+                Khadem provides a reactive, event-driven <code>QueueWorker</code> that wakes up immediately via
+                <code>onJobPushed</code> without waiting for an idle polling interval, and can be started programmatically via
+                <code>Khadem.queue.startWorker()</code> with configurable <code>concurrency</code>.
+                You can also enable automatic in-process startup via configuration (<code>queue.auto_start</code>).
             </p>
             <CodeBlock :code="workerExample" language="dart" />
+        </section>
+
+        <section>
+            <h2 id="isolates" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Dedicated Isolate Offloading</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                For CPU-intensive workloads (such as PDF generation, image processing, or heavy cryptography), mix in
+                <code>ShouldRunInIsolate</code> (or override <code>runInIsolate =&gt; true</code>) so the worker executes
+                <code>handle()</code> inside a separate Dart Isolate via <code>Isolate.run()</code> without blocking the HTTP event loop.
+            </p>
+            <CodeBlock :code="isolateJobExample" language="dart" />
         </section>
 
 
@@ -105,10 +115,11 @@ class QueueConfig {
         },
         // Optional worker settings
         'auto_start': env.getBool('QUEUE_AUTO_START', defaultValue: false),
+        'concurrency': env.getInt('QUEUE_CONCURRENCY', defaultValue: 4),
         'max_jobs': env.getInt('QUEUE_MAX_JOBS', defaultValue: 100),
         'delay': env.getInt('QUEUE_DELAY', defaultValue: 1),
         'timeout': env.getInt('QUEUE_TIMEOUT'),
-        'run_in_background': env.getBool('QUEUE_BACKGROUND', defaultValue: false),
+        'run_in_background': env.getBool('QUEUE_BACKGROUND', defaultValue: true),
       };
 }
 `;
@@ -143,13 +154,28 @@ await Khadem.queue.dispatch(ProcessPodcast(podcast));
 await Khadem.queue.dispatch(ProcessPodcast(podcast), delay: Duration(minutes: 10));
 `;
 
-const workerExample = `// Programmatic worker start
+const workerExample = `// Programmatic reactive worker start with concurrency
 await Khadem.queue.startWorker(
   maxJobs: 100,
+  concurrency: 4,
   delay: const Duration(seconds: 1),
   timeout: const Duration(minutes: 5),
   runInBackground: false,
 );
+`;
+
+const isolateJobExample = `import 'package:khadem/queue.dart';
+
+class GenerateReportJob extends QueueJob with ShouldRunInIsolate {
+  final int reportId;
+
+  GenerateReportJob(this.reportId);
+
+  @override
+  Future<void> handle() async {
+    // Runs inside Isolate.run() so main HTTP/WebSocket isolates stay responsive.
+  }
+}
 `;
 
 const pagination = [

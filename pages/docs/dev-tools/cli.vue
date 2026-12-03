@@ -14,6 +14,17 @@
     </section>
 
     <section>
+      <h2 id="security-audit">Security Audit (v2.2)</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Run <code>khadem security:audit</code> before deploying or inside CI/CD pipelines to detect weak or missing
+        <code>JWT_SECRET</code> values, <code>APP_DEBUG=true</code> in production, plaintext <code>http://</code>
+        <code>APP_URL</code>, missing <code>.gitignore</code> exclusions for <code>.env</code>, or unauthenticated
+        Redis/log-mail configurations. Pass <code>--strict</code> to fail on high-severity findings as well as critical ones.
+      </p>
+      <CodeBlock :code="securityAuditCommands" language="bash" />
+    </section>
+
+    <section>
       <h2 id="discovery">Discover available commands</h2>
       <CodeBlock :code="discoveryCommands" language="bash" />
     </section>
@@ -54,8 +65,18 @@ khadem serve
 khadem serve --port=9001 --watch
 khadem build --services=mysql,redis,sqlite
 khadem storage:link
+khadem security:audit
 khadem version
 khadem --version`
+
+const securityAuditCommands = `# Audit current directory (.env and .gitignore)
+khadem security:audit
+
+# Audit a custom directory or env file
+khadem security:audit --path=/srv/my_app --env-file=.env.production
+
+# Fail CI build on both critical and high-severity findings
+khadem security:audit --strict`
 
 const discoveryCommands = `khadem commands`
 

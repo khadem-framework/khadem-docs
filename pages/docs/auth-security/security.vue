@@ -1,165 +1,129 @@
 <template>
     <div class="space-y-8">
         <header class="mb-10">
-            <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Security</h1>
+            <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Security Hardening</h1>
             <p class="text-xl text-gray-600 dark:text-gray-300">
-                Khadem provides a few tools to help you secure your application.
+                Khadem v2.2 introduces zero-trust security defaults across password hashing, constant-time cryptography,
+                OWASP response headers, CSRF protection, and fail-closed production verification.
             </p>
         </header>
 
         <section>
-            <h2 id="hashing" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Hashing</h2>
+            <h2 id="hashing" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">PBKDF2-HMAC-SHA256 Password Hashing</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                Khadem ships with a simple hashing utility for basic use-cases. The default
-                implementation uses <code>SHA-256</code> (via <code>HashHelper</code>),
-                which is fast but not ideal for password storage.
-            </p>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                For production you should use a password hashing algorithm designed for
-                password storage (e.g. <code>bcrypt</code> or <code>argon2</code>) by providing
-                a custom <code>PasswordVerifier</code> implementation.
+                <code>HashHelper</code> uses <strong>PBKDF2-HMAC-SHA256</strong> with a unique 16-byte random salt from
+                <code>Random.secure()</code>, <code>120,000</code> default iterations, and constant-time verification.
+                It also remains backward-compatible with legacy 64-character SHA-256 hex hashes while flagging them via
+                <code>HashHelper.needsRehash()</code> for seamless upgrade on login.
             </p>
             <CodeBlock :code="hashExample" language="dart" />
         </section>
 
         <section>
-            <h2 id="password-strength" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Password strength
-                &amp; rehashing</h2>
+            <h2 id="security-utils" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Constant-Time Utilities &amp; Tokens</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                The default <code>HashPasswordVerifier</code> includes a helper to validate
-                password strength (length, character variety, etc.) and to determine if a
-                stored hash should be rehashed when your hashing strategy changes.
+                Use <code>SecurityUtils</code> whenever comparing secrets, webhook signatures, or tokens, and when generating
+                cryptographically random URL-safe tokens.
             </p>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                Use these helpers during user registration and password updates to keep your
-                stored credentials secure over time.
-            </p>
-            <CodeBlock :code="passwordStrengthExample" language="dart" />
+            <CodeBlock :code="securityUtilsExample" language="dart" />
         </section>
 
         <section>
-            <h2 id="jwt-and-tokens" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">JWT &amp; token
-                configuration</h2>
+            <h2 id="security-headers" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">OWASP Security Headers</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                Khadem’s JWT driver relies on a secret key for signing tokens. The default
-                config (`config/auth.dart`) exposes environment variables like
-                <code>JWT_SECRET</code>, <code>JWT_ACCESS_EXPIRY_SECONDS</code> and
-                <code>JWT_REFRESH_EXPIRY_SECONDS</code>.
+                <code>SecurityHeadersMiddleware</code> applies modern OWASP-recommended defaults on every response, including
+                <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>X-XSS-Protection: 0</code>,
+                <code>Permissions-Policy</code>, <code>Cross-Origin-Opener-Policy</code>, <code>Cross-Origin-Resource-Policy</code>,
+                <code>Strict-Transport-Security</code>, and optional <code>Content-Security-Policy</code>.
             </p>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                **Important:** The JWT secret must be kept out of version control and should
-                never remain the default value (<code>default-secret-key</code>). A
-                misconfigured secret will cause the driver to throw an exception at runtime.
-            </p>
-            <CodeBlock :code="jwtConfigExample" language="dart" />
+            <CodeBlock :code="headersExample" language="dart" />
         </section>
 
         <section>
-            <h2 id="refresh-tokens" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Refresh tokens &amp;
-                revocation</h2>
+            <h2 id="csrf" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">CSRF Protection</h2>
             <p class="text-gray-600 dark:text-gray-300 mb-4">
-                Khadem stores refresh tokens in the database and uses a “session ID + token”
-                format (<code>sessionId::token</code>) to make it easy to invalidate tokens
-                per session.
+                <code>CsrfMiddleware</code> implements double-submit cookie protection. On safe methods
+                (<code>GET</code>, <code>HEAD</code>, <code>OPTIONS</code>, <code>TRACE</code>), it issues an
+                <code>XSRF-TOKEN</code> cookie without overwriting other response cookies. On state-changing requests
+                (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>, <code>DELETE</code>), it verifies
+                <code>X-CSRF-TOKEN</code> or <code>X-XSRF-TOKEN</code> against the cookie in constant time and returns
+                <code>403 Forbidden</code> if missing or mismatched.
             </p>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                The default JWT driver supports:
-            </p>
-            <ul class="list-disc list-inside text-gray-600 dark:text-gray-300 mb-4">
-                <li>Automatic refresh token rotation on refresh</li>
-                <li>Invalidating refresh tokens when a user logs out</li>
-                <li>Logout from a single device or all devices</li>
-            </ul>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                For secure applications, choose a short access token lifetime and rotate
-                refresh tokens on each use.
-            </p>
+            <CodeBlock :code="csrfExample" language="dart" />
         </section>
 
-
-
+        <section>
+            <h2 id="production-guard" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Fail-Closed Production Startup &amp; Audits</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
+                Call <code>Khadem.verifyProductionSecurity()</code> after bootstrapping to enforce fail-closed invariants when
+                <code>APP_ENV=production</code>. It throws a <code>ConfigException</code> if <code>APP_DEBUG=true</code> or if
+                <code>JWT_SECRET</code> is missing, shorter than 32 characters, or left as a template placeholder.
+                You can also run <code>SecurityAuditService</code> programmatically or via <code>khadem security:audit</code>.
+            </p>
+            <CodeBlock :code="auditExample" language="dart" />
+        </section>
     </div>
 </template>
 
 <script setup lang="ts">
-const localePath = useLocalePath()
-
 const hashExample = `import 'package:khadem/support.dart';
 
-// Basic hashing (SHA-256). This is fast, but not recommended for
-// password storage in production.
-final hashed = await HashHelper.hash('password');
-final matches = await HashHelper.verify('password', hashed);
+// Hash with PBKDF2-HMAC-SHA256 (120,000 iterations + 16-byte random salt)
+final storedHash = HashHelper.hash('StrongPass!2026');
 
-// Khadem uses a PasswordVerifier internally (default: HashPasswordVerifier).
-// To use a stronger password hashing algorithm (bcrypt/argon2), provide your own
-// implementation and bind it in your service provider.
+// Verify in constant time (also supports legacy SHA-256 hashes)
+final isValid = HashHelper.verify('StrongPass!2026', storedHash);
 
-// Example: Custom bcrypt verifier (requires a bcrypt package)
-//
-// class BcryptPasswordVerifier implements PasswordVerifier {
-//   @override
-//   Future<bool> verify(String password, String hash) async {
-//     return bcrypt.checkpw(password, hash);
-//   }
-//
-//   @override
-//   Future<String> hash(String password) async {
-//     return bcrypt.hashpw(password, bcrypt.gensalt());
-//   }
-//
-//   @override
-//   bool needsRehash(String hash) {
-//     // Implement according to the hash format / cost factor you use.
-//     return false;
-//   }
-// }
+// Upgrade legacy hashes transparently on successful login
+if (isValid && HashHelper.needsRehash(storedHash)) {
+  final upgradedHash = HashHelper.hash('StrongPass!2026');
+  // Save upgradedHash to database...
+}`
 
-// In your app bootstrap (e.g. AppServiceProvider), bind your verifier:
-// container.singleton<PasswordVerifier>((_) => BcryptPasswordVerifier());
-`
+const securityUtilsExample = `import 'package:khadem/support.dart';
 
-const passwordStrengthExample = `import 'package:khadem/src/modules/auth/services/hash_password_verifier.dart';
+// Constant-time comparison prevents timing side-channel attacks
+final matches = SecurityUtils.constantTimeEquals(expectedSig, providedSig);
 
-final verifier = HashPasswordVerifier();
+// Generate a 256-bit URL-safe random token (no '=' padding)
+final apiToken = SecurityUtils.generateSecureToken();`
 
-// Validate password strength before creating/updating an account
-final validation = verifier.validatePasswordStrength('P@ssw0rd!');
-if (!validation['isValid']) {
-  // Show validation['issues'] to the user
-}
+const headersExample = `import 'package:khadem/support.dart';
 
-// During login or token refresh, determine if a rehash is needed
-final storedHash = user.passwordHash;
-if (verifier.needsRehash(storedHash)) {
-  // Re-hash the password and update the stored hash
-}
-`
+server.applyMiddleware([
+  SecurityHeadersMiddleware(
+    contentSecurityPolicy: "default-src 'self'; frame-ancestors 'none'",
+    frameOptions: 'DENY',
+    permissionsPolicy: 'geolocation=(), microphone=(), camera=()',
+    enableHsts: true,
+  ),
+]);`
 
-const jwtConfigExample = `// config/auth.dart
+const csrfExample = `import 'package:khadem/support.dart';
 
-Map<String, dynamic> get config => {
-  'guards': {
-    'api': {
-      'driver': 'jwt',
-      'provider': 'users',
-    },
-  },
-  'drivers': {
-    'jwt': {
-      // IMPORTANT: Set a secure secret in your environment.
-      'jwt_secret': env.getOrDefault('JWT_SECRET', 'default-secret-key'),
-      'access_token_expiry': env.getInt('JWT_ACCESS_EXPIRY_SECONDS', defaultValue: 3600),
-      'refresh_token_expiry': env.getInt('JWT_REFRESH_EXPIRY_SECONDS', defaultValue: 2592000),
-    },
-  },
-};
-`
+server.applyMiddleware([
+  CsrfMiddleware(
+    cookieName: 'XSRF-TOKEN',
+    secureCookie: true, // set false only on plain local HTTP
+    excludedPaths: ['/api/webhooks/*'],
+  ),
+]);`
 
-const pagination = [
-    { label: 'Previous', path: '/docs/auth-security/middleware', title: 'Middleware' },
-    // End of section
-]
+const auditExample = `import 'package:khadem/khadem.dart';
+import 'package:khadem/support.dart';
+
+await Khadem.boot();
+
+// Throws ConfigException if APP_ENV=production has critical flaws
+Khadem.verifyProductionSecurity();
+
+// Programmatic directory or env map audit
+final report = SecurityAuditService.auditDirectory('.');
+if (!report.isProductionSafe) {
+  for (final finding in report.findings) {
+    print('[\${finding.severity.name}] \${finding.title}: \${finding.remediation}');
+  }
+}`
 
 definePageMeta({
     layout: 'docs'
