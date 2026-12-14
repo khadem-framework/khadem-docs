@@ -6,7 +6,7 @@
       <div class="relative z-10 max-w-3xl">
         <div
           class="inline-flex items-center rounded-full bg-primary-500/10 px-3 py-1 text-sm font-medium text-primary-300 ring-1 ring-inset ring-primary-500/20 mb-6">
-          <span class="mr-2">⚡</span> Khadem v2.3 &mdash; Database, OpenAPI 3.1 &amp; Production Server
+          <span class="mr-2">🔭</span> Khadem v2.4 &mdash; Observability, Testing &amp; Developer Experience
         </div>
         <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl mb-6">
           The Dart Backend <br class="hidden sm:block" />
@@ -210,14 +210,14 @@ const sectionCards = [
   },
   {
     title: "Testing",
-    description: "HTTP tests, database testing, and assertions.",
+    description: "Portless TestClient, assertions, and automatic DB transaction rollback.",
     count: 3,
     first: "/docs/testing/getting-started"
   },
   {
     title: "Deployment & Tools",
-    description: "Docker, production, monitoring, CLI, and logging.",
-    count: 5,
+    description: "Docker, production, OTLP observability, Prometheus/health probes, CLI doctor, and logging.",
+    count: 6,
     first: "/docs/deployment/docker"
   }
 ]

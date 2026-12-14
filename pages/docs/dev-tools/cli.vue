@@ -14,6 +14,16 @@
     </section>
 
     <section>
+      <h2 id="doctor">Project &amp; Environment Diagnostics (v2.4)</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Run <code>khadem doctor</code> to verify Dart SDK compatibility (<code>&gt;=3.10.0</code>),
+        <code>pubspec.yaml</code>, <code>config/</code>, writable <code>storage/</code> directories,
+        <code>.env</code> security audit status, and optional live SQLite/DB/Redis reachability.
+      </p>
+      <CodeBlock :code="doctorCommands" language="bash" />
+    </section>
+
+    <section>
       <h2 id="security-audit">Security Audit (v2.2)</h2>
       <p class="text-gray-600 dark:text-gray-300 mb-4">
         Run <code>khadem security:audit</code> before deploying or inside CI/CD pipelines to detect weak or missing
@@ -66,8 +76,19 @@ khadem serve --port=9001 --watch
 khadem build --services=mysql,redis,sqlite
 khadem storage:link
 khadem security:audit
+khadem doctor
 khadem version
 khadem --version`
+
+const doctorCommands = `# Run local runtime, permissions, and security checks
+khadem doctor
+
+# Probe configured database and Redis TCP sockets
+khadem doctor --check-connections
+
+# Machine-readable JSON output + fail on warnings in CI
+khadem doctor --json
+khadem doctor --strict`
 
 const securityAuditCommands = `# Audit current directory (.env and .gitignore)
 khadem security:audit

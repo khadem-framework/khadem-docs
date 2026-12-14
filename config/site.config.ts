@@ -109,6 +109,7 @@ export const siteConfig = {
         items: [
           { title: 'Docker', path: '/docs/deployment/docker' },
           { title: 'Production', path: '/docs/deployment/production' },
+          { title: 'Observability', path: '/docs/deployment/observability' },
           { title: 'Monitoring', path: '/docs/deployment/monitoring' }
         ]
       }

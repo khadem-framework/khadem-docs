@@ -3,9 +3,30 @@
     <header class="mb-10">
       <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Migration Guide</h1>
       <p class="text-xl text-gray-600 dark:text-gray-300">
-        Upgrade instructions for Khadem v2.3 (from v2.2), v2.2 (from v2.1), and legacy 1.x to 2.0 notes.
+        Upgrade instructions for Khadem v2.4 (from v2.3), v2.3 (from v2.2), v2.2 (from v2.1), and legacy 1.x notes.
       </p>
     </header>
+
+    <section>
+      <h2 id="v2-4-upgrade" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Upgrading from v2.3 to v2.4</h2>
+      <p class="text-gray-600 dark:text-gray-300 mb-4">
+        Khadem v2.4 introduces full-stack OpenTelemetry observability, a portless testing harness,
+        <code>khadem doctor</code> diagnostics, and hardened S3 presigned URL encoding with full backward compatibility:
+      </p>
+
+      <div class="grid grid-cols-1 gap-4 mt-4 mb-6">
+        <div class="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800">
+          <h3 class="font-bold text-emerald-900 dark:text-emerald-300 mb-2">New v2.4 Capabilities</h3>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-emerald-800 dark:text-emerald-300">
+            <li><strong>Observability (<code>package:khadem/observability.dart</code>):</strong> OTLP/HTTP distributed tracing, W3C <code>traceparent</code> propagation, correlation-enriched <code>JsonLogFormatter</code>, Prometheus <code>/metrics</code>, and Kubernetes <code>/health</code> probes.</li>
+            <li><strong>Testing Harness (<code>package:khadem/testing.dart</code>):</strong> Portless in-memory <code>TestClient</code>, <code>TestResponse</code> assertions, <code>InMemoryHttpSession</code>, and <code>DatabaseTestTransaction</code> automatic rollback helpers.</li>
+            <li><strong>CLI Diagnostics &amp; S3 Hardening:</strong> Added <code>khadem doctor</code> (<code>--check-connections</code>, <code>--json</code>, <code>--strict</code>) and RFC 3986 SigV4 query/path canonicalization fixes in <code>packages/s3_storage</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <CodeBlock :code="v24UpgradeExample" language="yaml" />
+    </section>
 
     <section>
       <h2 id="v2-3-upgrade" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Upgrading from v2.2 to v2.3</h2>
@@ -115,6 +136,12 @@
 </template>
 
 <script setup lang="ts">
+const v24UpgradeExample = `environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  khadem: ^2.4.0`
+
 const v23UpgradeExample = `environment:
   sdk: '>=3.10.0 <4.0.0'
 

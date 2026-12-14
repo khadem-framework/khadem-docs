@@ -19,12 +19,22 @@ export interface DocsVersion {
 
 export const docsVersions: DocsVersion[] = [
   {
-    id: 'v2.3',
-    label: 'v2.3 (Latest)',
-    releaseTag: 'v2.3.0',
-    releaseDate: '2026-12-03',
+    id: 'v2.4',
+    label: 'v2.4 (Latest)',
+    releaseTag: 'v2.4.0',
+    releaseDate: '2026-12-14',
     status: 'latest',
     basePath: '/docs',
+    summary:
+      'OpenTelemetry (OTLP/HTTP) tracing with W3C traceparent, CorrelationContext & structured JSON logs, Prometheus /metrics, Kubernetes /health probes, portless in-memory TestClient & TestResponse harness, DatabaseTestTransaction rollback isolation, hardened s3_storage SigV4 presigning, and khadem doctor diagnostics.'
+  },
+  {
+    id: 'v2.3',
+    label: 'v2.3',
+    releaseTag: 'v2.3.0',
+    releaseDate: '2026-12-03',
+    status: 'maintained',
+    basePath: '/docs/v2.3',
     summary:
       'First-party PostgreSQL driver, bounded DatabaseConnectionPool with read/write replicas, ORM savepoints/optimistic locking/soft-delete scopes/N+1 detector, dependency-ordered Smart Seeding & FakeData, Typed RequestDto & automatic OpenAPI 3.1/Swagger generation, native TLS/ALPN, CompressionMiddleware, and zero-downtime ServerCluster rolling restarts.'
   },

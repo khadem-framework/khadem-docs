@@ -78,7 +78,7 @@ const alertsExample = `- Trigger warning when queue job failures spike in a 5-mi
 - Track stale scheduler tasks (nextRun missing or far behind expected cadence).`
 
 const pagination = [
-  { label: 'Previous', path: '/docs/deployment/production', title: 'Production' }
+  { label: 'Previous', path: '/docs/deployment/observability', title: 'Observability & Telemetry' }
 ]
 
 definePageMeta({
