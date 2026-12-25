@@ -26,7 +26,8 @@ export const docsNavigation: DocsNavSection[] = [
     title: 'Framework',
     items: [
       { title: 'Architecture', path: '/docs/framework/architecture' },
-      { title: 'Application Lifecycle', path: '/docs/framework/lifecycle' }
+      { title: 'Application Lifecycle', path: '/docs/framework/lifecycle' },
+      { title: 'Modules & Packages', path: '/docs/framework/modules' }
     ]
   },
   {
@@ -47,6 +48,7 @@ export const docsNavigation: DocsNavSection[] = [
     items: [
       { title: 'Database Setup', path: '/docs/database-models/database' },
       { title: 'Query Builder', path: '/docs/database-models/queries' },
+      { title: 'ORM Overview', path: '/docs/database-models/orm' },
       { title: 'Models', path: '/docs/database-models/models' },
       { title: 'Relationships', path: '/docs/database-models/relationships' },
       { title: 'Eager Loading', path: '/docs/database-models/eager-loading' },
@@ -58,6 +60,7 @@ export const docsNavigation: DocsNavSection[] = [
     title: 'Authentication & Security',
     items: [
       { title: 'Authentication Overview', path: '/docs/auth-security/auth' },
+      { title: 'Guards', path: '/docs/auth-security/guards' },
       { title: 'Auth Middleware', path: '/docs/auth-security/middleware' },
       { title: 'Token Management', path: '/docs/auth-security/tokens' },
       { title: 'Authorization (Gate & Policy)', path: '/docs/auth-security/authorization', versions: ['v2.2', 'v2.3', 'v2.4'] },
@@ -78,6 +81,14 @@ export const docsNavigation: DocsNavSection[] = [
       { title: 'Storage', path: '/docs/advanced-features/storage' },
       { title: 'WebSockets', path: '/docs/advanced-features/websockets' },
       { title: 'Exception Handling', path: '/docs/advanced-features/exceptions' }
+    ]
+  },
+  {
+    title: 'Testing',
+    items: [
+      { title: 'Getting Started', path: '/docs/testing/getting-started' },
+      { title: 'HTTP Tests', path: '/docs/testing/http-tests' },
+      { title: 'Database Tests', path: '/docs/testing/database-tests' }
     ]
   },
   {

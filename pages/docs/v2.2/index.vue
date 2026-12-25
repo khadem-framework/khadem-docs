@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="space-y-12">
     <!-- Hero Section -->
     <header
@@ -218,7 +218,7 @@ const sectionCards = [
     title: "Deployment & Tools",
     description: "Docker, production, monitoring, CLI, and logging.",
     count: 5,
-    first: "/docs/v2.2/deployment/docker"
+    first: "/docs/v2.2/deployment/production"
   }
 ]
 

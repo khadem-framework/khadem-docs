@@ -105,9 +105,15 @@ export const siteConfig = {
         ]
       },
       {
+        title: 'Developer Tools',
+        items: [
+          { title: 'CLI', path: '/docs/dev-tools/cli' },
+          { title: 'Logging', path: '/docs/dev-tools/logging' }
+        ]
+      },
+      {
         title: 'Deployment',
         items: [
-          { title: 'Docker', path: '/docs/deployment/docker' },
           { title: 'Production', path: '/docs/deployment/production' },
           { title: 'Observability', path: '/docs/deployment/observability' },
           { title: 'Monitoring', path: '/docs/deployment/monitoring' }

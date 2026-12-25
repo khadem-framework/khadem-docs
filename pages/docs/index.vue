@@ -168,8 +168,8 @@ const features = [
 const sectionCards = [
   {
     title: "Getting Started",
-    description: "Installation, configuration, and project structure.",
-    count: 5,
+    description: "Installation, configuration, project structure, and migration guides.",
+    count: 6,
     first: "/docs/getting-started/installation"
   },
   {
@@ -192,8 +192,8 @@ const sectionCards = [
   },
   {
     title: "Authentication & Security",
-    description: "PBKDF2, Gate & Policy authorization, TOTP MFA, CSRF, trusted proxies, and distributed rate limiting.",
-    count: 7,
+    description: "Guards, PBKDF2, Gate & Policy authorization, TOTP MFA, CSRF, trusted proxies, and rate limiting.",
+    count: 8,
     first: "/docs/auth-security/auth"
   },
   {
@@ -216,9 +216,9 @@ const sectionCards = [
   },
   {
     title: "Deployment & Tools",
-    description: "Docker, production, OTLP observability, Prometheus/health probes, CLI doctor, and logging.",
-    count: 6,
-    first: "/docs/deployment/docker"
+    description: "Production builds, OTLP observability, Prometheus/health probes, CLI doctor, and logging.",
+    count: 5,
+    first: "/docs/deployment/production"
   }
 ]
 

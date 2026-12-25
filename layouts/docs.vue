@@ -11,20 +11,23 @@
           enter-to-class="opacity-100" leave-active-class="transition-opacity ease-linear duration-300"
           leave-from-class="opacity-100" leave-to-class="opacity-0">
           <div v-if="mobileMenuOpen" @click="closeMobileMenu"
-            class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-40 lg:hidden"></div>
+            class="fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-[65] lg:hidden"></div>
         </Transition>
 
         <!-- Sidebar Navigation -->
         <aside :class="[
-          'fixed inset-y-0 left-0 z-50 w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:h-[calc(100vh-4rem)] lg:block lg:w-72 lg:border-r-0 lg:bg-transparent lg:sticky lg:top-16',
+          'fixed inset-y-0 left-0 z-[70] w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 transform transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:z-30 lg:h-[calc(100vh-4rem)] lg:block lg:w-72 lg:border-r-0 lg:bg-transparent lg:sticky lg:top-16',
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         ]">
           <div
             class="h-full overflow-y-auto px-4 py-6 scrollbar-thin scrollbar-thumb-gray-200 dark:scrollbar-thumb-gray-700">
-            <!-- Mobile Header close button -->
-            <div class="lg:hidden flex justify-end mb-4">
+            <!-- Mobile Header version switcher + close button -->
+            <div class="lg:hidden flex items-center justify-between mb-4">
+              <div class="sm:hidden">
+                <VersionSwitcher />
+              </div>
               <button @click="closeMobileMenu"
-                class="p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+                class="ml-auto p-2 text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
                 <span class="sr-only">Close menu</span>
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -175,6 +178,7 @@ import { useDocsVersion } from '~/composables/useDocsVersion'
 import AppHeader from '~/components/AppHeader.vue'
 import AppFooter from '~/components/AppFooter.vue'
 import DocsBreadcrumbs from '~/components/DocsBreadcrumbs.vue'
+import VersionSwitcher from '~/components/VersionSwitcher.vue'
 
 const route = useRoute()
 const localePath = useLocalePath()

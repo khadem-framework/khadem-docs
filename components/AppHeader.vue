@@ -1,6 +1,6 @@
 <template>
   <header
-    class="sticky top-0 z-40 w-full backdrop-blur-lg flex-none transition-colors duration-500 lg:z-50 lg:border-b lg:border-gray-900/10 dark:border-gray-50/[0.06] bg-white/95 supports-backdrop-blur:bg-white/60 dark:bg-gray-900/75 h-[60px]">
+    class="sticky top-0 z-50 w-full backdrop-blur-lg flex-none transition-colors duration-500 lg:z-[60] lg:border-b lg:border-gray-900/10 dark:border-gray-50/[0.06] bg-white/95 supports-backdrop-blur:bg-white/60 dark:bg-gray-900/75 h-[60px]">
     <div class="max-w-8xl mx-auto h-full">
       <div class="h-full border-b border-gray-900/10 lg:px-8 lg:border-0 dark:border-gray-300/10 px-4">
         <div class="h-full relative flex items-center justify-between">

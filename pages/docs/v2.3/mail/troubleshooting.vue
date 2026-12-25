@@ -106,7 +106,7 @@ await Mail.to('dev@example.com')
 
 const pagination = [
   { label: 'Previous', path: '/docs/v2.3/mail/drivers', title: 'Drivers' },
-  { label: 'Next', path: '/docs/v2.3/deployment/docker', title: 'Docker' }
+  { label: 'Next', path: '/docs/v2.3/dev-tools/cli', title: 'CLI' }
 ]
 
 definePageMeta({

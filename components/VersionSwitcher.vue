@@ -35,7 +35,7 @@
     >
       <div
         v-if="isOpen"
-        class="absolute left-0 mt-2 w-56 origin-top-left rounded-xl bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/10 dark:ring-white/10 focus:outline-none z-50 overflow-hidden"
+        class="absolute left-0 mt-2 w-56 origin-top-left rounded-xl bg-white dark:bg-gray-900 shadow-lg ring-1 ring-black/10 dark:ring-white/10 focus:outline-none z-[80] overflow-hidden"
       >
         <div class="px-3 py-2 border-b border-gray-100 dark:border-gray-800">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">

@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <div class="space-y-8">
     <header class="mb-10">
       <h1 class="text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-5xl mb-4">Troubleshooting</h1>
@@ -106,7 +106,7 @@ await Mail.to('dev@example.com')
 
 const pagination = [
   { label: 'Previous', path: '/docs/v2.2/mail/drivers', title: 'Drivers' },
-  { label: 'Next', path: '/docs/v2.2/deployment/docker', title: 'Docker' }
+  { label: 'Next', path: '/docs/v2.2/dev-tools/cli', title: 'CLI' }
 ]
 
 definePageMeta({
